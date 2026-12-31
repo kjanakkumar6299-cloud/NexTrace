@@ -1,0 +1,1031 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071225">
+    <title>NexTrace | DSA Problems</title>
+
+    <style>
+        :root {
+            --bg: #050b18;
+            --panel: #0c1930;
+            --panel2: #10213b;
+            --border: #203b5c;
+            --cyan: #00e5ff;
+            --text: #e8f3ff;
+            --muted: #91a7c3;
+            --green: #00e6a0;
+            --yellow: #ffc857;
+            --red: #ff647c;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: Inter, Arial, sans-serif;
+        }
+
+        button, input { font: inherit; }
+
+        .navbar {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: #071225;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 900;
+        }
+
+        .logo span { color: var(--cyan); }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .nav-links a:hover { color: var(--cyan); }
+
+        .container {
+            max-width: 1450px;
+            margin: auto;
+            padding: 35px 5%;
+        }
+
+        .hero {
+            padding: 32px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background:
+                    radial-gradient(circle at 90% 10%, #073e58 0, transparent 35%),
+                    linear-gradient(135deg, #10213b, #091426);
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            margin: 0 0 12px;
+        }
+
+        .hero h1 span { color: var(--cyan); }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 650px;
+            line-height: 1.7;
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 35px;
+            margin-top: 25px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 25px;
+            color: var(--cyan);
+        }
+
+        .stat small { color: var(--muted); }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .search {
+            flex: 1;
+            min-width: 220px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            outline: none;
+        }
+
+        .search:focus { border-color: var(--cyan); }
+
+        .filter {
+            padding: 12px 17px;
+            border: 1px solid var(--border);
+            background: var(--panel);
+            color: var(--muted);
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .filter.active {
+            color: var(--cyan);
+            border-color: var(--cyan);
+            background: #073044;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 360px;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .problem-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .problem-card {
+            padding: 19px;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            transition: .2s;
+        }
+
+        .problem-card:hover {
+            border-color: var(--cyan);
+            transform: translateY(-2px);
+        }
+
+        .problem-info { min-width: 0; }
+
+        .problem-info h3 {
+            margin: 0 0 9px;
+            font-size: 17px;
+        }
+
+        .problem-info p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 11px;
+            font-size: 12px;
+        }
+
+        .difficulty.easy { color: var(--green); }
+        .difficulty.medium { color: var(--yellow); }
+        .difficulty.hard { color: var(--red); }
+
+        .solved {
+            color: var(--green);
+        }
+
+        .open-btn, .primary-btn {
+            border: 1px solid var(--cyan);
+            background: #06394a;
+            color: var(--cyan);
+            padding: 11px 16px;
+            border-radius: 9px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: .2s;
+        }
+
+        .open-btn:hover, .primary-btn:hover {
+            background: var(--cyan);
+            color: #00111c;
+        }
+
+        .sidebar {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 21px;
+            position: sticky;
+            top: 95px;
+        }
+
+        .sidebar h3 { margin-top: 0; }
+
+        .sidebar p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .progress-track {
+            height: 8px;
+            border-radius: 20px;
+            background: #20334d;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            background: var(--cyan);
+            transition: .3s;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 10px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            border-radius: 20px;
+            margin: 4px;
+            font-size: 12px;
+        }
+
+        .empty {
+            padding: 40px;
+            text-align: center;
+            color: var(--muted);
+            background: var(--panel);
+            border-radius: 12px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 30;
+            background: rgba(0,0,0,.8);
+            padding: 20px;
+            overflow-y: auto;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show { display: flex; }
+
+        .modal-content {
+            width: 100%;
+            max-width: 800px;
+            background: #0c1930;
+            border: 1px solid var(--cyan);
+            border-radius: 17px;
+            padding: 25px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .close {
+            border: 0;
+            background: transparent;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .modal-content h2 { color: var(--cyan); }
+
+        .modal-content h3 {
+            margin-top: 25px;
+        }
+
+        .modal-content p {
+            color: #c1d2e7;
+            line-height: 1.8;
+        }
+
+        .example {
+            padding: 15px;
+            background: #061123;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin: 12px 0;
+        }
+
+        .example pre {
+            white-space: pre-wrap;
+            color: var(--green);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .secondary-btn {
+            padding: 11px 16px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--panel2);
+            color: white;
+            cursor: pointer;
+        }
+
+        .footer {
+            padding: 25px;
+            text-align: center;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        @media(max-width: 850px) {
+            .layout { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+        }
+
+        @media(max-width: 550px) {
+            .navbar { padding: 0 17px; }
+            .nav-links { gap: 12px; font-size: 12px; }
+            .container { padding: 20px 14px; }
+            .hero { padding: 22px; }
+            .problem-card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+            .open-btn { width: 100%; }
+            .stats { gap: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">Nex<span>Trace</span></div>
+
+    <nav class="nav-links">
+        <a href="/dashboard.html">Home</a>
+        <a href="#problems">Problems</a>
+        <a href="/algorithm-studio/algorithm-studio.html">Studio</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>DSA <span>Problem Arena</span></h1>
+
+        <p>
+            Practice Data Structures and Algorithms.
+            Solve coding challenges, improve your logic
+            and test your solutions in NexTrace Algorithm Studio.
+        </p>
+
+        <div class="stats">
+            <div class="stat">
+                <strong id="totalCount">12</strong>
+                <small>Total Problems</small>
+            </div>
+
+            <div class="stat">
+                <strong id="solvedCount">0</strong>
+                <small>Solved Problems</small>
+            </div>
+
+            <div class="stat">
+                <strong id="easyCount">0</strong>
+                <small>Easy Problems</small>
+            </div>
+        </div>
+    </section>
+
+    <section id="problems">
+
+        <div class="toolbar">
+            <input
+                    class="search"
+                    id="searchInput"
+                    placeholder="Search problems by name or topic..."
+            >
+
+            <button class="filter active" data-filter="All">All</button>
+            <button class="filter" data-filter="Easy">Easy</button>
+            <button class="filter" data-filter="Medium">Medium</button>
+            <button class="filter" data-filter="Hard">Hard</button>
+            <button class="filter" data-filter="Solved">Solved</button>
+        </div>
+
+        <div class="layout">
+
+            <div>
+                <div class="problem-list" id="problemList"></div>
+            </div>
+
+            <aside class="sidebar">
+                <h3>Your Progress</h3>
+
+                <p>
+                    Keep practicing to improve your DSA skills.
+                </p>
+
+                <h2>
+                    <span id="progressText">0%</span>
+                </h2>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <p id="progressDetail">0 of 12 problems solved</p>
+
+                <hr style="border-color:#203b5c">
+
+                <h3>Topics</h3>
+
+                <span class="tag">Array</span>
+                <span class="tag">Hash Map</span>
+                <span class="tag">String</span>
+                <span class="tag">Sorting</span>
+                <span class="tag">Searching</span>
+                <span class="tag">Linked List</span>
+                <span class="tag">Tree</span>
+                <span class="tag">Graph</span>
+                <span class="tag">Dynamic Programming</span>
+            </aside>
+
+        </div>
+    </section>
+</main>
+
+<div class="modal" id="problemModal">
+    <div class="modal-content">
+
+        <div class="modal-top">
+            <div>
+                <h2 id="modalTitle">Problem Title</h2>
+                <div id="modalMeta"></div>
+            </div>
+
+            <button class="close" id="closeModal">&times;</button>
+        </div>
+
+        <h3>Problem Statement</h3>
+        <p id="modalStatement"></p>
+
+        <h3>Examples</h3>
+        <div id="modalExamples"></div>
+
+        <h3>Constraints</h3>
+        <p id="modalConstraints"></p>
+
+        <h3>Hint</h3>
+        <p id="modalHint"></p>
+
+        <h3>Suggested Approach</h3>
+        <p id="modalApproach"></p>
+
+        <h3>Complexity</h3>
+        <p id="modalComplexity"></p>
+
+        <div class="modal-actions">
+            <button class="primary-btn" id="openStudio">
+                Open in Algorithm Studio →
+            </button>
+
+            <button class="secondary-btn" id="markSolved">
+                Mark as Solved
+            </button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    NexTrace DSA Platform | Learn • Practice • Improve
+</footer>
+
+<script>
+    "use strict";
+
+    /* ==========================================
+       1. PROBLEM DATABASE
+    ========================================== */
+
+    const problems = [
+        {
+            id:1,
+            title:"Two Sum",
+            difficulty:"Easy",
+            topics:["Array","Hash Map"],
+            acceptance:"49.2%",
+            statement:"Given an integer array nums and an integer target, return the indices of two numbers whose sum is equal to target. You may not use the same element twice.",
+            examples:[
+                ["nums = [2, 7, 11, 15], target = 9","[0, 1]","2 + 7 = 9."],
+                ["nums = [3, 2, 4], target = 6","[1, 2]","2 + 4 = 6."]
+            ],
+            constraints:"2 <= nums.length <= 10^4. Each input has exactly one solution.",
+            hint:"Use a Hash Map to search for target - current number.",
+            approach:"Traverse the array once. Check whether target - nums[i] exists in the map. If it exists, return both indices. Otherwise store the current number and index.",
+            time:"O(n)",
+            space:"O(n)"
+        },
+        {
+            id:2,
+            title:"Best Time to Buy and Sell Stock",
+            difficulty:"Easy",
+            topics:["Array","Dynamic Programming"],
+            acceptance:"54.1%",
+            statement:"You are given an array prices where prices[i] is the price of a stock on the ith day. Find the maximum profit from one buy and one sell.",
+            examples:[
+                ["prices = [7,1,5,3,6,4]","5","Buy at 1 and sell at 6."],
+                ["prices = [7,6,4,3,1]","0","No profitable transaction."]
+            ],
+            constraints:"1 <= prices.length <= 10^5.",
+            hint:"Track the minimum price seen so far.",
+            approach:"Maintain minimum price and maximum profit while traversing the array.",
+            time:"O(n)",
+            space:"O(1)"
+        },
+        {
+            id:3,
+            title:"Contains Duplicate",
+            difficulty:"Easy",
+            topics:["Array","Hash Set"],
+            acceptance:"61.3%",
+            statement:"Given an integer array nums, return true if any value appears at least twice and false if every element is distinct.",
+            examples:[
+                ["nums = [1,2,3,1]","true","1 appears twice."],
+                ["nums = [1,2,3,4]","false","All values are unique."]
+            ],
+            constraints:"1 <= nums.length <= 10^5.",
+            hint:"Use a Hash Set.",
+            approach:"Insert each number into a Hash Set. If a number already exists, return true.",
+            time:"O(n)",
+            space:"O(n)"
+        },
+        {
+            id:4,
+            title:"Valid Anagram",
+            difficulty:"Easy",
+            topics:["String","Hash Map"],
+            acceptance:"65.8%",
+            statement:"Given two strings s and t, return true if t is an anagram of s, and false otherwise.",
+            examples:[
+                ['s = "anagram", t = "nagaram"',"true","Both contain the same characters."],
+                ['s = "rat", t = "car"',"false","Characters are different."]
+            ],
+            constraints:"Strings contain lowercase English letters.",
+            hint:"Count the frequency of each character.",
+            approach:"Compare character frequencies in both strings.",
+            time:"O(n)",
+            space:"O(1)"
+        },
+        {
+            id:5,
+            title:"Valid Parentheses",
+            difficulty:"Easy",
+            topics:["String","Stack"],
+            acceptance:"40.7%",
+            statement:"Given a string containing brackets (), {}, and [], determine whether the brackets are valid and correctly closed.",
+            examples:[
+                ['s = "()"',"true","Correctly matched."],
+                ['s = "()[]{}"',"true","All brackets are matched."],
+                ['s = "(]"',"false","Bracket types do not match."]
+            ],
+            constraints:"1 <= s.length <= 10^4.",
+            hint:"Use a Stack to remember opening brackets.",
+            approach:"Push opening brackets. For each closing bracket, check whether the top of the stack matches.",
+            time:"O(n)",
+            space:"O(n)"
+        },
+        {
+            id:6,
+            title:"Binary Search",
+            difficulty:"Easy",
+            topics:["Array","Binary Search"],
+            acceptance:"55.2%",
+            statement:"Given a sorted array nums and a target value, return the index of target. Return -1 if it is not found.",
+            examples:[
+                ["nums = [-1,0,3,5,9,12], target = 9","4","Target is at index 4."],
+                ["nums = [-1,0,3,5,9,12], target = 2","-1","Target is absent."]
+            ],
+            constraints:"Array is sorted in ascending order.",
+            hint:"Use left and right pointers.",
+            approach:"Calculate the middle index and eliminate half of the search range after each comparison.",
+            time:"O(log n)",
+            space:"O(1)"
+        },
+        {
+            id:7,
+            title:"Reverse Linked List",
+            difficulty:"Easy",
+            topics:["Linked List"],
+            acceptance:"73.5%",
+            statement:"Given the head of a singly linked list, reverse the list and return its new head.",
+            examples:[
+                ["head = [1,2,3,4,5]","[5,4,3,2,1]","The links are reversed."],
+                ["head = [1,2]","[2,1]","The two nodes are reversed."]
+            ],
+            constraints:"The number of nodes is between 0 and 5000.",
+            hint:"Use previous, current and next pointers.",
+            approach:"Iterate through the list and reverse each next pointer.",
+            time:"O(n)",
+            space:"O(1)"
+        },
+        {
+            id:8,
+            title:"Maximum Subarray",
+            difficulty:"Medium",
+            topics:["Array","Dynamic Programming"],
+            acceptance:"50.4%",
+            statement:"Find the contiguous subarray with the largest sum and return that sum.",
+            examples:[
+                ["nums = [-2,1,-3,4,-1,2,1,-5,4]","6","Subarray [4,-1,2,1] has sum 6."],
+                ["nums = [1]","1","Only one element."]
+            ],
+            constraints:"1 <= nums.length <= 10^5.",
+            hint:"Try Kadane's Algorithm.",
+            approach:"At each index decide whether to extend the previous subarray or start a new one.",
+            time:"O(n)",
+            space:"O(1)"
+        },
+        {
+            id:9,
+            title:"3Sum",
+            difficulty:"Medium",
+            topics:["Array","Two Pointers"],
+            acceptance:"32.1%",
+            statement:"Find all unique triplets in an integer array whose sum is zero.",
+            examples:[
+                ["nums = [-1,0,1,2,-1,-4]","[[-1,-1,2],[-1,0,1]]","Both triplets sum to zero."]
+            ],
+            constraints:"3 <= nums.length <= 3000.",
+            hint:"Sort the array and use two pointers.",
+            approach:"Sort the array, fix one number, then use two pointers to find the remaining pair.",
+            time:"O(n²)",
+            space:"O(1) auxiliary, excluding sorting"
+        },
+        {
+            id:10,
+            title:"Binary Tree Level Order Traversal",
+            difficulty:"Medium",
+            topics:["Tree","Breadth First Search"],
+            acceptance:"69.4%",
+            statement:"Given the root of a binary tree, return the level order traversal of its nodes' values.",
+            examples:[
+                ["root = [3,9,20,null,null,15,7]","[[3],[9,20],[15,7]]","Visit nodes level by level."]
+            ],
+            constraints:"The number of nodes is between 0 and 2000.",
+            hint:"Use a Queue.",
+            approach:"Perform Breadth First Search and process one level at a time.",
+            time:"O(n)",
+            space:"O(n)"
+        },
+        {
+            id:11,
+            title:"Number of Islands",
+            difficulty:"Medium",
+            topics:["Graph","Depth First Search"],
+            acceptance:"61.8%",
+            statement:"Given a grid of land ('1') and water ('0'), count the number of islands.",
+            examples:[
+                ['grid = [["1","1","0"],["1","0","0"],["0","0","1"]]',"2","There are two separate islands."]
+            ],
+            constraints:"Grid dimensions are between 1 and 300.",
+            hint:"Use DFS or BFS to explore connected land cells.",
+            approach:"Visit each unvisited land cell and mark all connected land cells as visited.",
+            time:"O(m × n)",
+            space:"O(m × n)"
+        },
+        {
+            id:12,
+            title:"Coin Change",
+            difficulty:"Medium",
+            topics:["Dynamic Programming"],
+            acceptance:"43.6%",
+            statement:"Given coin denominations and an amount, return the minimum number of coins needed to make that amount. Return -1 if impossible.",
+            examples:[
+                ["coins = [1,2,5], amount = 11","3","5 + 5 + 1 = 11."],
+                ["coins = [2], amount = 3","-1","It is impossible."]
+            ],
+            constraints:"1 <= coins.length <= 12.",
+            hint:"Use Dynamic Programming.",
+            approach:"Create a DP array storing the minimum number of coins needed for every amount from zero to the target.",
+            time:"O(amount × number of coins)",
+            space:"O(amount)"
+        }
+    ];
+
+
+    /* ==========================================
+       2. APPLICATION STATE
+    ========================================== */
+
+    let activeFilter = "All";
+    let selectedProblem = null;
+
+    const solvedProblems = new Set(
+        JSON.parse(localStorage.getItem("nextraceSolvedProblems") || "[]")
+    );
+
+    const $ = id => document.getElementById(id);
+
+
+    /* ==========================================
+       3. SAFE HTML HELPER
+    ========================================== */
+
+    function escapeHTML(value) {
+        return String(value).replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[char]);
+    }
+
+
+    /* ==========================================
+       4. UPDATE STATISTICS
+    ========================================== */
+
+    function updateStats() {
+
+        $("totalCount").textContent = problems.length;
+        $("solvedCount").textContent = solvedProblems.size;
+
+        $("easyCount").textContent =
+            problems.filter(p => p.difficulty === "Easy").length;
+
+        const percent = Math.round(
+            solvedProblems.size / problems.length * 100
+        );
+
+        $("progressText").textContent = percent + "%";
+        $("progressFill").style.width = percent + "%";
+
+        $("progressDetail").textContent =
+            `${solvedProblems.size} of ${problems.length} problems solved`;
+    }
+
+
+    /* ==========================================
+       5. RENDER PROBLEM LIST
+    ========================================== */
+
+    function renderProblems() {
+
+        const search = $("searchInput").value.toLowerCase().trim();
+
+        const filtered = problems.filter(problem => {
+
+            const matchesSearch =
+                problem.title.toLowerCase().includes(search) ||
+                problem.topics.join(" ").toLowerCase().includes(search);
+
+            const matchesFilter =
+                activeFilter === "All" ||
+                problem.difficulty === activeFilter ||
+                (activeFilter === "Solved" && solvedProblems.has(problem.id));
+
+            return matchesSearch && matchesFilter;
+        });
+
+        if (!filtered.length) {
+            $("problemList").innerHTML =
+                `<div class="empty">No matching problems found.</div>`;
+            return;
+        }
+
+        $("problemList").innerHTML = filtered.map(problem => {
+
+            const solved = solvedProblems.has(problem.id);
+
+            return `
+            <article class="problem-card">
+
+                <div class="problem-info">
+
+                    <h3>${escapeHTML(problem.title)}</h3>
+
+                    <p>${escapeHTML(problem.statement.substring(0, 115))}...</p>
+
+                    <div class="meta">
+
+                        <span class="difficulty ${problem.difficulty.toLowerCase()}">
+                            ${escapeHTML(problem.difficulty)}
+                        </span>
+
+                        <span>${escapeHTML(problem.acceptance)} Acceptance</span>
+
+                        <span>${escapeHTML(problem.topics.join(" · "))}</span>
+
+                        ${solved
+                ? '<span class="solved">✓ Solved</span>'
+                : ''
+            }
+
+                    </div>
+                </div>
+
+                <button
+                    class="open-btn"
+                    data-open="${problem.id}">
+                    View Problem →
+                </button>
+
+            </article>
+        `;
+
+        }).join("");
+    }
+
+
+    /* ==========================================
+       6. OPEN PROBLEM DETAILS
+    ========================================== */
+
+    function openProblem(id) {
+
+        selectedProblem = problems.find(p => p.id === Number(id));
+
+        if (!selectedProblem) return;
+
+        const p = selectedProblem;
+
+        $("modalTitle").textContent = p.title;
+
+        $("modalMeta").innerHTML = `
+        <span class="tag">${escapeHTML(p.difficulty)}</span>
+        <span class="tag">${escapeHTML(p.acceptance)} Acceptance</span>
+        ${p.topics.map(t =>
+            `<span class="tag">${escapeHTML(t)}</span>`
+        ).join("")}
+    `;
+
+        $("modalStatement").textContent = p.statement;
+
+        $("modalConstraints").textContent = p.constraints;
+        $("modalHint").textContent = p.hint;
+        $("modalApproach").textContent = p.approach;
+
+        $("modalComplexity").textContent =
+            `Time: ${p.time} | Space: ${p.space}`;
+
+        $("modalExamples").innerHTML = p.examples.map((example, index) => `
+        <div class="example">
+
+            <strong>Example ${index + 1}</strong>
+
+            <pre>Input: ${escapeHTML(example[0])}
+Output: ${escapeHTML(example[1])}
+Explanation: ${escapeHTML(example[2])}</pre>
+
+        </div>
+    `).join("");
+
+        $("markSolved").textContent =
+            solvedProblems.has(p.id)
+                ? "✓ Solved"
+                : "Mark as Solved";
+
+        $("problemModal").classList.add("show");
+    }
+
+
+    /* ==========================================
+       7. MARK SOLVED
+    ========================================== */
+
+    function toggleSolved() {
+
+        if (!selectedProblem) return;
+
+        const id = selectedProblem.id;
+
+        if (solvedProblems.has(id)) {
+            solvedProblems.delete(id);
+        } else {
+            solvedProblems.add(id);
+        }
+
+        localStorage.setItem(
+            "nextraceSolvedProblems",
+            JSON.stringify([...solvedProblems])
+        );
+
+        $("markSolved").textContent =
+            solvedProblems.has(id) ? "✓ Solved" : "Mark as Solved";
+
+        updateStats();
+        renderProblems();
+    }
+
+
+    /* ==========================================
+       8. OPEN EXISTING ALGORITHM STUDIO
+    ========================================== */
+
+    function openStudio() {
+
+        if (!selectedProblem) return;
+
+        // Send selected problem to the existing Studio.
+        sessionStorage.setItem(
+            "nextraceSelectedProblem",
+            JSON.stringify(selectedProblem)
+        );
+
+        const studioURL =
+            "/algorithm-studio/algorithm-studio.html?problemId=" +
+            encodeURIComponent(selectedProblem.id);
+
+        window.location.href = studioURL;
+    }
+
+
+    /* ==========================================
+       9. EVENT LISTENERS
+    ========================================== */
+
+    $("problemList").addEventListener("click", event => {
+
+        const button = event.target.closest("[data-open]");
+
+        if (!button) return;
+
+        openProblem(button.dataset.open);
+    });
+
+    $("searchInput").addEventListener("input", renderProblems);
+
+    document.querySelectorAll(".filter").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            document.querySelectorAll(".filter").forEach(b =>
+                b.classList.remove("active")
+            );
+
+            button.classList.add("active");
+
+            activeFilter = button.dataset.filter;
+
+            renderProblems();
+        });
+    });
+
+    $("closeModal").addEventListener("click", () => {
+        $("problemModal").classList.remove("show");
+    });
+
+    $("problemModal").addEventListener("click", event => {
+
+        if (event.target === $("problemModal")) {
+            $("problemModal").classList.remove("show");
+        }
+    });
+
+    $("markSolved").addEventListener("click", toggleSolved);
+
+    $("openStudio").addEventListener("click", openStudio);
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+            $("problemModal").classList.remove("show");
+        }
+    });
+
+
+    /* ==========================================
+       10. START APPLICATION
+    ========================================== */
+
+    updateStats();
+    renderProblems();
+
+    console.log("NexTrace Problem Page loaded successfully.");
+    console.log("Total problems:", problems.length);
+
+</script>
+
+</body>
+</html>

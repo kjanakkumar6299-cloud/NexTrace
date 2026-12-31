@@ -1,0 +1,738 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1a">
+
+  <title>MemoryVerse | NexTrace Memory Lab</title>
+
+  <link rel="stylesheet" href="/css/memoryverse.css">
+</head>
+
+<body>
+<div class="app-shell">
+
+  <!-- ================= TOP NAVBAR ================= -->
+  <header class="topbar">
+
+    <a class="brand" href="#home">
+      <span class="brand-mark">⬡</span>
+      <span>NexTrace</span>
+    </a>
+
+    <nav class="topnav">
+      <a href="index.html">⌂ <span>Home</span></a>
+      <a href="#workspace">⤨ <span>debugar</span></a>
+      <a class="active" href="#memory">⬡ <span>Workspace</span></a>
+      <a href="#learn">▤ <span>Learn</span></a>
+      <a href="#about">ⓘ <span>About</span></a>
+    </nav>
+
+    <div class="top-actions">
+      <button
+              id="themeBtn"
+              class="icon-btn"
+              type="button"
+              title="Toggle theme"
+      >☼</button>
+
+      <select id="language" aria-label="Programming language">
+        <option value="java">Java</option>
+        <option value="python">Python</option>
+        <option value="c">C</option>
+        <option value="cpp">C++</option>
+        <option value="javascript">JavaScript</option>
+        <option value="typescript">TypeScript</option>
+        <option value="go">Go</option>
+        <option value="rust">Rust</option>
+        <option value="php">PHP</option>
+        <option value="ruby">Ruby</option>
+        <option value="bash">Bash</option>
+      </select>
+
+      <div class="avatar">J</div>
+    </div>
+
+  </header>
+
+  <div class="layout">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+
+      <a class="side-link selected" href="#overview">
+        ⌂ <span>Overview</span>
+      </a>
+
+      <a class="side-link" href="#timeline">
+        ⌁ <span>Memory Timeline</span>
+      </a>
+
+      <a class="side-link" href="#heap">
+        ⬡ <span>Heap Visualizer</span>
+      </a>
+
+      <a class="side-link" href="#inspector">
+        ⊙ <span>Object Inspector</span>
+      </a>
+
+      <a class="side-link" href="#diff">
+        ⤨ <span>Memory Diff</span>
+      </a>
+
+      <a class="side-link" href="#leaks">
+        ⓘ <span>Leak Detector</span>
+      </a>
+
+      <a class="side-link" href="#learn">
+        ♧ <span>Learn Mode</span>
+      </a>
+
+      <a class="side-link" href="#settings">
+        ⚙ <span>Settings</span>
+      </a>
+
+      <div class="side-bottom">
+        <span class="pulse"></span>
+        Trace engine ready
+        <small>MemoryVerse Memory Lab</small>
+      </div>
+
+    </aside>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content" id="memory">
+
+      <!-- ========== EDITOR + OVERVIEW ========== -->
+      <section class="upper-grid" id="workspace">
+
+        <!-- CODE EDITOR -->
+        <article class="panel editor-panel">
+
+          <div class="panel-head">
+                        <span>
+                            Code
+                            <small id="editorLanguageLabel">(Java)</small>
+                        </span>
+
+            <div class="controls">
+              <button id="runBtn" class="btn run" type="button">
+                ▶ Run
+              </button>
+
+              <button id="stepBtn" class="btn" type="button">
+                Step
+              </button>
+
+              <button id="prevBtn" class="btn" type="button">
+                Prev
+              </button>
+
+              <button id="nextBtn" class="btn" type="button">
+                Next
+              </button>
+
+              <button id="resetBtn" class="btn reset" type="button">
+                ⟳ Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="editor-wrap">
+            <div
+                    class="line-numbers"
+                    id="lineNumbers"
+                    aria-hidden="true"
+            >1</div>
+
+            <textarea
+                    id="codeEditor"
+                    spellcheck="false"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    aria-label="Code editor"
+                    wrap="off"
+            >class Student {
+    String name;
+    int age;
+
+    Student(String n, int a) {
+        name = n;
+        age = a;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s1 = new Student("Aman", 20);
+
+        int[] marks = new int[3];
+        marks[0] = 70;
+        marks[1] = 85;
+        marks[2] = 90;
+
+        int total = marks[0] + marks[1] + marks[2];
+
+        System.out.println("Total: " + total);
+        System.out.println("Student: " + s1.name);
+    }
+}</textarea>
+          </div>
+
+          <div class="editor-foot">
+                        <span>
+                            <i class="dot"></i>
+                            <span id="editorModeLabel">Memory trace enabled</span>
+                        </span>
+
+            <span id="editorStatus">Ready to run</span>
+          </div>
+
+        </article>
+
+        <!-- RIGHT TOP -->
+        <div class="right-top">
+
+          <!-- MEMORY OVERVIEW -->
+          <article class="panel overview-panel" id="overview">
+
+            <div class="panel-head">
+              <span>☷ &nbsp;Memory Overview</span>
+
+              <div class="unit-toggle">
+                <button type="button" data-unit="Bytes">Bytes</button>
+                <button type="button" data-unit="KB">KB</button>
+                <button
+                        type="button"
+                        data-unit="MB"
+                        class="chosen"
+                >MB</button>
+              </div>
+            </div>
+
+            <div class="metric-grid">
+
+              <div class="metric cyan">
+                <span class="metric-icon">⬡</span>
+
+                <div>
+                  <small>Heap Used</small>
+                  <strong id="heapUsed">0.000</strong>
+                  <small id="heapBytes">0 B</small>
+                </div>
+
+                <div class="meter">
+                  <i id="heapUsedMeter" style="width:0%"></i>
+                </div>
+
+                <small id="heapUsedPercent">Estimated memory</small>
+              </div>
+
+              <div class="metric violet">
+                <span class="metric-icon">▰</span>
+
+                <div>
+                  <small>Heap Committed</small>
+                  <strong id="heapCommitted">N/A</strong>
+                  <small id="heapCommittedBytes">Not provided</small>
+                </div>
+
+                <div class="meter">
+                  <i id="heapCommittedMeter" style="width:0%"></i>
+                </div>
+
+                <small>Runtime-dependent</small>
+              </div>
+
+              <div class="metric purple">
+                <span class="metric-icon">⬢</span>
+
+                <div>
+                  <small>Heap Max</small>
+                  <strong id="heapMax">N/A</strong>
+                  <small id="heapMaxBytes">Not provided</small>
+                </div>
+
+                <div class="meter">
+                  <i id="heapMaxMeter" style="width:0%"></i>
+                </div>
+              </div>
+
+              <div class="metric orange">
+                <span class="metric-icon">⬡</span>
+
+                <div>
+                  <small>Objects</small>
+                  <strong id="objectCount">0</strong>
+                  <small>Objects in current trace</small>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="memory-mode-note">
+              Memory mode:
+              <strong id="memoryMode">Estimated trace</strong>
+            </div>
+
+          </article>
+
+          <!-- TIMELINE + STEP INFO -->
+          <div class="timeline-row">
+
+            <article class="panel timeline-panel" id="timeline">
+
+              <div class="panel-head">
+                <span>⌁ &nbsp;Memory Timeline</span>
+
+                <div class="legend">
+                                    <span>
+                                        <i class="cyan-dot"></i>
+                                        Heap Used
+                                    </span>
+                  <span>
+                                        <i class="violet-dot"></i>
+                                        Objects
+                                    </span>
+                </div>
+              </div>
+
+              <div class="chart-wrap">
+                <canvas
+                        id="timelineChart"
+                        aria-label="Memory usage timeline chart"
+                ></canvas>
+
+                <div class="chart-labels">
+                  <span>Start</span>
+                  <span>Step 2</span>
+                  <span>Step 4</span>
+                  <span>Step 6</span>
+                  <span>Step 8</span>
+                  <span>Step 10</span>
+                  <span>Step 12</span>
+                  <span>End</span>
+                </div>
+              </div>
+
+            </article>
+
+            <!-- CURRENT STEP -->
+            <article class="panel step-panel">
+
+              <div class="panel-head">
+                <span>Current Step Info</span>
+                <strong id="stepCounter">0 / 0</strong>
+              </div>
+
+              <code id="currentStatement">
+                Run your program to inspect a statement.
+              </code>
+
+              <p class="muted">Memory Change</p>
+              <strong class="change" id="memoryChange">
+                Waiting for trace
+              </strong>
+
+              <p class="muted">Current Objects</p>
+
+              <div class="new-object">
+                ◯ <span id="stepObjectOne">No object selected</span>
+              </div>
+
+              <div class="new-object">
+                ◯ <span id="stepObjectTwo">Waiting for execution</span>
+              </div>
+
+              <div class="step-buttons">
+                <button id="stepBackMini" type="button">
+                  ← Previous
+                </button>
+
+                <button id="stepForwardMini" type="button">
+                  Next →
+                </button>
+              </div>
+
+            </article>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========== STACK + HEAP + INSPECTOR ========== -->
+      <section class="lower-grid">
+
+        <!-- STACK -->
+        <article class="panel stack-panel" id="stack">
+
+          <div class="panel-head">
+            <span>☷ &nbsp;Stack (Call Stack)</span>
+            <span class="tiny-status">LIVE VIEW</span>
+          </div>
+
+          <button class="frame-select" type="button">
+            ♧ &nbsp; Current Call Frame
+            <span id="stackFrameName">main()</span>
+          </button>
+
+          <div class="vars-table">
+
+            <div class="table-title">
+              <span>Variable</span>
+              <span>Value</span>
+            </div>
+
+            <div class="var-row">
+              <span>args</span>
+              <b id="varArgs">—</b>
+            </div>
+
+            <div class="var-row">
+              <span id="varName1">Variable 1</span>
+              <b id="varS1">—</b>
+            </div>
+
+            <div class="var-row">
+              <span id="varName2">Variable 2</span>
+              <b id="varMarks">—</b>
+            </div>
+
+            <div class="var-row">
+              <span id="varName3">Variable 3</span>
+              <b id="varI">—</b>
+            </div>
+
+            <div class="var-row">
+              <span id="varName4">Variable 4</span>
+              <b id="varTotal">—</b>
+            </div>
+
+          </div>
+
+          <!-- JS fills this if the dynamic container is used -->
+          <div id="stackVariables"></div>
+
+          <div class="stack-note" id="stackNote">
+            Run or step through your program to inspect variables.
+          </div>
+
+        </article>
+
+        <!-- HEAP VISUALIZATION -->
+        <article class="panel heap-panel" id="heap">
+
+          <div class="panel-head">
+            <span>⬡ &nbsp;Heap Visualization</span>
+            <span class="tiny-status">MEMORY SCENE</span>
+          </div>
+
+          <div class="scene" id="memoryScene">
+
+            <div class="floor-grid"></div>
+
+            <svg
+                    class="wires"
+                    viewBox="0 0 900 390"
+                    preserveAspectRatio="none"
+                    aria-hidden="true"
+            >
+              <defs>
+                <marker
+                        id="arrowC"
+                        markerWidth="8"
+                        markerHeight="8"
+                        refX="6"
+                        refY="3"
+                        orient="auto"
+                >
+                  <path d="M0,0 L6,3 L0,6" fill="#25dfff"/>
+                </marker>
+
+                <marker
+                        id="arrowP"
+                        markerWidth="8"
+                        markerHeight="8"
+                        refX="6"
+                        refY="3"
+                        orient="auto"
+                >
+                  <path d="M0,0 L6,3 L0,6" fill="#e35cff"/>
+                </marker>
+
+                <marker
+                        id="arrowG"
+                        markerWidth="8"
+                        markerHeight="8"
+                        refX="6"
+                        refY="3"
+                        orient="auto"
+                >
+                  <path d="M0,0 L6,3 L0,6" fill="#23f2a0"/>
+                </marker>
+              </defs>
+
+              <path
+                      d="M205 180 C250 180 250 150 300 150"
+                      stroke="#e35cff"
+                      marker-end="url(#arrowP)"
+              />
+
+              <path
+                      d="M435 170 C475 170 480 145 520 145"
+                      stroke="#23f2a0"
+                      marker-end="url(#arrowG)"
+              />
+
+              <path
+                      d="M435 220 C530 265 560 260 660 220"
+                      stroke="#e35cff"
+                      marker-end="url(#arrowP)"
+              />
+
+              <path
+                      d="M640 180 C650 180 650 180 660 180"
+                      stroke="#25dfff"
+                      marker-end="url(#arrowC)"
+              />
+            </svg>
+
+            <!-- STACK FRAME -->
+            <div class="memory-block stack-block">
+
+              <h3>Stack Memory</h3>
+
+              <div class="stack-cube">
+                <b id="sceneFrameName">main()</b>
+
+                <span>
+                                    <i id="sceneVar1">Variable 1</i>
+                                    <i id="sceneValue1">—</i>
+                                </span>
+
+                <span>
+                                    <i id="sceneVar2">Variable 2</i>
+                                    <i id="sceneValue2">—</i>
+                                </span>
+
+                <span>
+                                    <i id="sceneVar3">Variable 3</i>
+                                    <i id="sceneI">—</i>
+                                </span>
+
+                <span>
+                                    <i id="sceneVar4">Variable 4</i>
+                                    <i id="sceneTotal">—</i>
+                                </span>
+
+                <span>
+                                    <i>args</i>
+                                    <i id="sceneArgs">—</i>
+                                </span>
+              </div>
+
+            </div>
+
+            <!-- OBJECT: STUDENT -->
+            <button
+                    class="memory-block object-block"
+                    id="studentObject"
+                    type="button"
+            >
+              <h3 id="studentObjectTitle">Student</h3>
+              <small id="studentAddress">Address: estimated</small>
+              <span id="studentFieldOne">name → —</span>
+              <span id="studentFieldTwo">age → —</span>
+            </button>
+
+            <!-- OBJECT: STRING -->
+            <button
+                    class="memory-block string-block"
+                    id="stringObject"
+                    type="button"
+            >
+              <h3 id="stringObjectTitle">String</h3>
+              <small id="stringAddress">Address: estimated</small>
+              <span id="stringValue">No string selected</span>
+            </button>
+
+            <!-- OBJECT: ARRAY -->
+            <button
+                    class="memory-block array-block"
+                    id="arrayObject"
+                    type="button"
+            >
+              <h3 id="arrayObjectTitle">Array / List</h3>
+              <small id="arrayAddress">Address: estimated</small>
+
+              <div id="arrayList" class="array-list">
+                <div class="array-item">
+                  <span>[0]</span>
+                  <b id="arr0">—</b>
+                </div>
+
+                <div class="array-item">
+                  <span>[1]</span>
+                  <b id="arr1">—</b>
+                </div>
+
+                <div class="array-item">
+                  <span>[2]</span>
+                  <b id="arr2">—</b>
+                </div>
+              </div>
+            </button>
+
+            <div class="scene-legend">
+              <span><i class="legend-square"></i> Stack Frame</span>
+              <span><i class="legend-object"></i> Object</span>
+              <span><i class="legend-array"></i> Array</span>
+              <span><i class="legend-string"></i> String</span>
+              <span>⟶ Reference</span>
+            </div>
+
+            <div class="scene-hint">
+              Drag to rotate · Click an object to inspect
+            </div>
+
+          </div>
+        </article>
+
+        <!-- OBJECT INSPECTOR -->
+        <article class="panel inspector-panel" id="inspector">
+
+          <div class="panel-head">
+            <span>⊙ &nbsp;Object Inspector</span>
+            <span class="tiny-status">INSPECT</span>
+          </div>
+
+          <div class="tab-row">
+            <button
+                    class="tab active"
+                    data-tab="fields"
+                    type="button"
+            >Fields</button>
+
+            <button
+                    class="tab"
+                    data-tab="memory"
+                    type="button"
+            >Memory Info</button>
+
+            <button
+                    class="tab"
+                    data-tab="references"
+                    type="button"
+            >References</button>
+          </div>
+
+          <div id="inspectorContent">
+            <p>Select a heap object to inspect its properties.</p>
+          </div>
+
+          <div class="memory-details">
+
+            <h4>Memory Details</h4>
+
+            <div>
+              <span>Type</span>
+              <b id="detailType">No object selected</b>
+            </div>
+
+            <div>
+              <span>Address</span>
+              <b id="detailAddress">—</b>
+            </div>
+
+            <div>
+              <span>Size</span>
+              <b id="detailSize">N/A</b>
+            </div>
+
+            <div>
+              <span>References</span>
+              <b id="detailReferences">N/A</b>
+            </div>
+
+            <div>
+              <span>Shallow Size</span>
+              <b id="detailShallowSize">N/A</b>
+            </div>
+
+            <div>
+              <span>Retained Size</span>
+              <b id="detailRetainedSize">N/A</b>
+            </div>
+
+          </div>
+
+          <div class="tip-box">
+            <span>💡</span>
+
+            <div>
+              <b>What is an Object?</b>
+
+              <p>
+                An object is an instance of a class. Objects
+                can contain fields, primitive values and
+                references to other objects. Actual memory
+                layouts depend on the runtime.
+              </p>
+            </div>
+          </div>
+
+        </article>
+
+      </section>
+
+      <!-- ========== PROGRAM OUTPUT ========== -->
+      <section class="panel output-drawer" id="programOutput">
+
+        <div class="panel-head">
+          <span>▣ &nbsp;Program Output</span>
+
+          <span id="executionStatus">Ready</span>
+
+          <button
+                  id="clearOutput"
+                  class="btn"
+                  type="button"
+          >Clear</button>
+        </div>
+
+        <pre id="executionOutput">Run your code to see program output, errors and execution results.</pre>
+
+        <label class="stdin-label" for="stdinInput">
+          Standard input (stdin)
+
+          <textarea
+                  id="stdinInput"
+                  rows="2"
+                  placeholder="Enter input for your program, e.g. 5"
+          ></textarea>
+        </label>
+
+      </section>
+
+      <!-- ========== FOOTER ========== -->
+      <footer>
+        MemoryVerse
+        <span>•</span>
+        Interactive Memory Learning Environment
+        <span id="apiStatus">Connecting to backend…</span>
+        <span id="memoryApiStatus">Checking memory API…</span>
+      </footer>
+
+    </main>
+  </div>
+</div>
+
+<!-- Load the JavaScript after the HTML -->
+<script src="/js/memoryverse.js"></script>
+
+</body>
+</html>
+

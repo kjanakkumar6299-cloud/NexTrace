@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b19">
+    <title>AlgoVerse | DSA Visualization Studio</title>
+    <link rel="stylesheet" href="/algoverse/css/style.css">
+
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+          }
+        }
+    </script>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <header class="topbar">
+        <a class="brand" href="/algoverse/index.html">
+            <span class="brand-logo">◇</span>
+            <strong>NexTrace</strong>
+            <i></i>
+            <span class="brand-sub">DSA Visualization Studio</span>
+        </a>
+        <nav class="top-nav">
+            <a class="active" href="/algoverse/index.html">⌂ Visualizer</a>
+
+        </nav>
+        <div class="top-actions">
+            <button id="themeBtn" title="Toggle theme">☾</button>
+            <button title="Profile">◎</button>
+        </div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h4>DATA STRUCTURES</h4>
+            <button class="topic-btn" data-type="array">▦ <span>Array</span></button>
+            <button class="topic-btn" data-type="linked-list">⌁ <span>Linked List</span></button>
+            <button class="topic-btn" data-type="stack">▤ <span>Stack</span></button>
+            <button class="topic-btn" data-type="queue">⇄ <span>Queue</span></button>
+            <button class="topic-btn" data-type="heap">⌘ <span>Heap</span></button>
+            <button class="topic-btn" data-type="tree">♧ <span>Tree</span></button>
+            <button class="topic-btn" data-type="graph">✣ <span>Graph</span></button>
+
+            <div class="side-divider"></div>
+            <h4>ALGORITHMS</h4>
+            <button class="topic-btn active" data-type="sorting">↕ <span>Sorting</span></button>
+            <button class="topic-btn" data-type="searching">⌕ <span>Searching</span></button>
+            <button class="topic-btn" data-type="traversal">⌘ <span>Traversal</span></button>
+            <button class="topic-btn" data-type="dynamic">◇ <span>Dynamic Prog.</span></button>
+        </aside>
+
+        <main class="workspace">
+
+            <section class="page-heading">
+                <div>
+                    <div class="eyebrow">INTERACTIVE DSA LAB</div>
+                    <h1 id="visualTitle">Sorting Visualization</h1>
+                    <p id="visualDescription">Watch elements compare and move into sorted order.</p>
+                </div>
+                <span class="engine-pill"><b></b> 3D ENGINE READY</span>
+            </section>
+
+            <div class="main-grid">
+
+                <section class="visual-card panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2 id="visualPanelTitle">Sorting Visualization – Bubble Sort</h2>
+                            <p id="visualPanelSubtitle">3D Sorting Animation</p>
+                        </div>
+                        <span class="tag" id="topicTag">SORTING</span>
+                    </div>
+
+                    <div id="visualStage" class="visual-stage">
+                        <div class="stage-loading">Loading 3D environment...</div>
+                    </div>
+
+                    <div class="visual-footer">
+                        <span id="stepNumber">Step 0</span>
+                        <span id="stepStatus">Waiting for operation...</span>
+                    </div>
+                </section>
+
+                <aside class="right-column">
+
+                    <section class="panel operation-card">
+                        <div class="section-title"><span>⚙</span><h3 id="operationTitle">Choose Algorithm</h3></div>
+
+                        <div id="algorithmBox">
+                            <label for="algorithmSelect">Choose Algorithm</label>
+                            <select id="algorithmSelect">
+                                <option value="bubble">Bubble Sort</option>
+                                <option value="selection">Selection Sort</option>
+                                <option value="insertion">Insertion Sort</option>
+                                <option value="merge">Merge Sort</option>
+                                <option value="quick">Quick Sort</option>
+                                <option value="heap">Heap Sort</option>
+                            </select>
+                        </div>
+
+                        <div id="operationControls" class="hidden">
+                            <label for="operation">Select Operation</label>
+                            <select id="operation"></select>
+                        </div>
+
+                        <div id="heapTypeBox" class="hidden">
+                            <label for="heapType">Heap Type</label>
+                            <select id="heapType">
+                                <option value="min">Min Heap</option>
+                                <option value="max">Max Heap</option>
+                            </select>
+                        </div>
+
+                        <div class="input-action">
+                            <div>
+                                <label id="inputLabel" for="inputValue">Target Value</label>
+                                <input id="inputValue" type="text" placeholder="Enter value">
+                            </div>
+                            <button id="executeBtn">▶ Execute</button>
+                        </div>
+                    </section>
+
+                    <section class="panel data-card" id="inputArrayPanel">
+                        <div class="section-title"><span>▤</span><h3 id="dataTitle">Input Array</h3></div>
+                        <div class="input-array-row">
+                            <input id="arrayInput" value="64, 34, 25, 12, 22, 11"
+                                   placeholder="Enter comma separated values">
+                            <button id="setArrayBtn">↻ Set</button>
+                        </div>
+                    </section>
+
+                    <section class="panel data-card">
+                        <div class="section-title"><span>▤</span><h3 id="liveTitle">Live Data</h3></div>
+                        <div id="liveData" class="live-data">Waiting for operation...</div>
+                    </section>
+
+                    <section class="panel explanation-card">
+                        <div class="section-title">
+                            <span>☷</span><h3>Step Explanation</h3>
+                            <span class="step-badge" id="stepCounter">Step 0 of 0</span>
+                        </div>
+                        <div id="stepList" class="step-list"></div>
+                        <p id="stepDescription">Select an algorithm and execute it to begin.</p>
+                    </section>
+
+                </aside>
+            </div>
+
+            <section class="panel playback-panel">
+                <div class="playback-buttons">
+                    <button id="runBtn" class="run-btn">▶ Run</button>
+                    <button id="pauseBtn">Ⅱ Pause</button>
+                    <button id="previousBtn">≪ Previous</button>
+                    <button id="nextBtn">Next ≫</button>
+                    <button id="resetBtn">↻ Reset</button>
+                </div>
+                <div class="speed-control">
+                    <label for="speed">Speed:</label>
+                    <input type="range" id="speed" min="0.5" max="3" step="0.5" value="1">
+                    <b id="speedValue">1.0x</b>
+                </div>
+            </section>
+
+            <div class="bottom-grid">
+                <section class="panel info-panel">
+                    <div class="panel-heading"><h3>⌘ Algorithm Information</h3></div>
+                    <div id="codePreview" class="info-content">Select an algorithm to see its information.</div>
+                </section>
+                <section class="panel info-panel">
+                    <div class="panel-heading"><h3>▤ Visualization Output</h3><span class="live-label">LIVE RESULT</span></div>
+                    <pre id="output" class="output-content">Waiting for execution...</pre>
+                </section>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<script type="module" src="/algoverse/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+services:
+  piston:
+    image: ghcr.io/engineer-man/piston:latest
+    container_name: memoryverse-piston
+    privileged: true
+    ports:
+      - "2000:2000"
+    volumes:
+      - piston-packages:/piston/packages
+      - piston-data:/piston
+    restart: unless-stopped
+  memoryverse:
+    build: .
+    container_name: memoryverse-app
+    depends_on:
+      - piston
+    environment:
+      PISTON_URL: http://piston:2000
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+volumes:
+  piston-packages:
+  piston-data:

@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050b19">
+    <title>MemoryVerse | Admin Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="particles" id="particles"></div>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="/admin/dashboard.html">
+            <div class="brand-cube">⬡</div>
+            <div>
+                <strong>Memory<span>Verse</span></strong>
+                <small>ADMIN PANEL</small>
+            </div>
+        </a>
+
+        <button class="mobile-close" id="closeSidebar">×</button>
+
+        <nav class="navigation">
+            <div class="nav-label">MAIN MENU</div>
+
+            <a class="nav-link active" href="/admin/dashboard.html">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a class="nav-link" href="/admin/users.html">
+                <span>♙</span> Users
+            </a>
+
+            <a class="nav-link" href="/admin/courses.html">
+                <span>▤</span> Courses
+            </a>
+
+            <a class="nav-link" href="/admin/problems.html">
+                <span>⌘</span> Problems
+            </a>
+
+            <a class="nav-link" href="#executions">
+                <span>▷</span> Code Executions
+            </a>
+
+            <a class="nav-link" href="/admin/analytics.html">
+                <span>▥</span> Analytics
+            </a>
+            <a class="nav-link" href="/admin/profile.html">
+                <span>♙</span> Admin Profile
+            </a>
+
+            <div class="nav-label">SYSTEM</div>
+
+            <a class="nav-link" href="#system">
+                <span>◉</span> Runtimes
+            </a>
+
+            <a class="nav-link" href="#settings">
+                <span>⚙</span> Settings
+            </a>
+
+            <a class="nav-link" href="#reports">
+                <span>▧</span> Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="cube-art">
+                <div class="cube-3d">
+                    <span>⬡</span>
+                </div>
+                <strong>MemoryVerse</strong>
+                <small>VISUALIZE · RUN · LEARN</small>
+            </div>
+
+            <a href="/admin/profile.html" class="admin-mini profile-link">
+                <div class="avatar">A</div>
+                <div>
+                    <strong id="sidebarAdminName">Administrator</strong>
+                    <small>Super Admin</small>
+                </div>
+            </a>
+        </div>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <button class="menu-button" id="menuButton">☰</button>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input id="globalSearch"
+                       type="search"
+                       placeholder="Search users, courses, problems...">
+                <kbd>⌘ K</kbd>
+            </div>
+
+            <div class="top-actions">
+                <span class="live-indicator">
+                    <i></i> LIVE
+                </span>
+
+                <button class="icon-button" id="refreshButton"
+                        title="Refresh dashboard">↻</button>
+
+                <a href="/admin/profile.html" class="profile-avatar-link">
+                    <div class="top-avatar" id="topAvatar">A</div>
+                </a>
+
+                <div class="top-admin">
+                    <strong id="topAdminName">Admin</strong>
+                    <small>Super Admin</small>
+                </div>
+
+                <button class="logout-button" id="logoutButton">Logout ↗</button>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-banner tilt-card">
+                <div class="welcome-content">
+                    <span class="eyebrow">ADMIN CONTROL CENTER</span>
+                    <h1>Welcome Back, <span id="welcomeName">Admin!</span> 👋</h1>
+                    <p>Monitor and manage your MemoryVerse platform.</p>
+
+                    <div class="welcome-meta">
+                        <span>▦ <b id="currentDate">Loading date...</b></span>
+                        <span>◷ <b id="currentTime">--:--</b></span>
+                        <span class="online-text"><i></i> System Online</span>
+                    </div>
+                </div>
+
+                <div class="hero-orb">
+                    <div class="orb-ring ring-one"></div>
+                    <div class="orb-ring ring-two"></div>
+                    <div class="orb-core">MV</div>
+                    <div class="orb-dot"></div>
+                </div>
+                <div class="banner-grid"></div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PLATFORM OVERVIEW</span>
+                    <h2>Dashboard Overview</h2>
+                </div>
+                <span class="updated-label" id="lastUpdated">Waiting for data...</span>
+            </div>
+
+            <div class="stats-grid">
+
+                <article class="stat-card cyan tilt-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">♙</div>
+                        <span class="stat-tag">USERS</span>
+                    </div>
+                    <p>Total Users</p>
+                    <h2 class="counter" id="totalUsers">—</h2>
+                    <small>Registered accounts</small>
+                    <div class="stat-decoration">♙</div>
+                </article>
+
+                <article class="stat-card teal tilt-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">♧</div>
+                        <span class="stat-tag">ACTIVE</span>
+                    </div>
+                    <p>Active Users</p>
+                    <h2 class="counter" id="activeUsers">—</h2>
+                    <small>Logged in during last 30 days</small>
+                    <div class="stat-decoration">♧</div>
+                </article>
+
+                <article class="stat-card blue tilt-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">▤</div>
+                        <span class="stat-tag">COURSES</span>
+                    </div>
+                    <p>Total Courses</p>
+                    <h2 class="counter" id="totalCourses">—</h2>
+                    <small id="coursesHint">Database not connected</small>
+                    <div class="stat-decoration">▤</div>
+                </article>
+
+                <article class="stat-card purple tilt-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">⌘</div>
+                        <span class="stat-tag">EXECUTIONS</span>
+                    </div>
+                    <p>Code Executions</p>
+                    <h2 class="counter" id="totalExecutions">—</h2>
+                    <small id="executionsHint">Execution analytics not connected</small>
+                    <div class="stat-decoration">⌘</div>
+                </article>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <section class="panel chart-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-icon">▥</span>
+                            <div>
+                                <h3>User Registrations</h3>
+                                <small>Monthly registrations from database</small>
+                            </div>
+                        </div>
+                        <span class="chart-period">Last 12 Months</span>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="registrationChart"></canvas>
+                        <div class="chart-empty" id="chartEmpty" hidden>
+                            No registration data available.
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel system-panel" id="system">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-icon">⌁</span>
+                            <div>
+                                <h3>System Status</h3>
+                                <small>Application connectivity</small>
+                            </div>
+                        </div>
+                        <span class="status-pill"><i></i> Application Online</span>
+                    </div>
+
+                    <div class="system-grid">
+                        <div class="system-item">
+                            <span class="system-symbol">▣</span>
+                            <div>
+                                <strong>Spring Boot</strong>
+                                <small class="status-online">● API Connected</small>
+                            </div>
+                        </div>
+
+                        <div class="system-item">
+                            <span class="system-symbol">◉</span>
+                            <div>
+                                <strong>Database</strong>
+                                <small class="status-online" id="databaseStatus">● Connected</small>
+                            </div>
+                        </div>
+
+                        <div class="system-item">
+                            <span class="system-symbol">⌘</span>
+                            <div>
+                                <strong>Piston Runner</strong>
+                                <small class="status-unknown">● Not checked</small>
+                            </div>
+                        </div>
+
+                        <div class="system-item">
+                            <span class="system-symbol">▱</span>
+                            <div>
+                                <strong>Storage</strong>
+                                <small class="status-unknown">● Not monitored</small>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel users-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-icon">♧</span>
+                            <div>
+                                <h3>Recent Registered Users</h3>
+                                <small>Latest database records</small>
+                            </div>
+                        </div>
+                        <a href="/admin/users.html" class="view-all">View All ↗</a>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Joined</th>
+                            </tr>
+                            </thead>
+                            <tbody id="recentUsers">
+                            <tr>
+                                <td colspan="4" class="loading-cell">
+                                    Loading users...
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="panel role-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-icon">◉</span>
+                            <div>
+                                <h3>Account Distribution</h3>
+                                <small>Users and admin roles</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="role-chart-wrap">
+                        <div class="role-donut" id="roleDonut">
+                            <div>
+                                <strong id="roleTotal">—</strong>
+                                <small>Accounts</small>
+                            </div>
+                        </div>
+
+                        <div class="role-legend">
+                            <div><i class="legend-user"></i><span>Users</span><b id="roleUsers">—</b></div>
+                            <div><i class="legend-admin"></i><span>Admins</span><b id="roleAdmins">—</b></div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <div class="footer-note">
+                <span>© 2026 MemoryVerse Admin Panel</span>
+                <span>Built for developers · <b>Secure Admin Access</b></span>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/js/admin.js" defer></script>
+</body>
+</html>

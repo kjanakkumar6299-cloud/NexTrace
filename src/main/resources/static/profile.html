@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | NexTrace</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="../css/profile.css">
+</head>
+
+<body>
+
+<div class="background-grid"></div>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="particles" id="particles"></div>
+
+<!-- NAVBAR -->
+
+<header class="topbar">
+
+    <a href="../index.html" class="brand">
+        <div class="brand-icon">N</div>
+
+        <div>
+            <strong>Nex<span>Trace</span></strong>
+            <small>CODE INTELLIGENCE</small>
+        </div>
+    </a>
+
+    <div class="top-search">
+        <span>⌕</span>
+        <input type="search" placeholder="Search your workspace...">
+    </div>
+
+    <nav class="top-navigation">
+        <a href="../index.html">Home</a>
+        <a href="../index.html">Workspace</a>
+        <a href="../index.html">Practice</a>
+    </nav>
+
+    <div class="top-actions">
+
+        <button class="icon-button" aria-label="Notifications">♧</button>
+
+        <button class="menu-button" id="sidebarToggle"
+                aria-label="Toggle sidebar">☰</button>
+
+        <a href="../index.html" class="back-home">Home ↗</a>
+
+    </div>
+
+</header>
+
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-label">DEVELOPMENT</div>
+
+        <a href="dashboard.html" class="side-link">
+            <span>⌂</span> Dashboard
+        </a>
+
+        <a href="../index.html" class="side-link">
+            <span>&lt;/&gt;</span> Code Editor
+        </a>
+
+        <a href="../debug-studio.html" class="side-link">
+            <span>▷</span> Run & Debug
+        </a>
+
+        <a href="../memory.html" class="side-link">
+            <span>▱</span> Memory Visualization
+        </a>
+
+        <a href="../index.html" class="side-link">
+            <span>✧</span> AI Code Doctor
+        </a>
+
+        <a href="../index.html" class="side-link">
+            <span>◷</span> Time Travel
+        </a>
+
+        <div class="sidebar-label">LEARNING</div>
+
+        <a href="../index.html" class="side-link">
+            <span>♧</span> Courses
+        </a>
+
+        <a href="../index.html" class="side-link">
+            <span>▤</span> Practice
+        </a>
+
+        <a href="../index.html" class="side-link">
+            <span>◎</span> Problems
+        </a>
+
+        <div class="sidebar-label">ACCOUNT</div>
+
+        <a href="profile.html" class="side-link selected">
+            <span>◉</span> My Profile
+        </a>
+
+        <a href="#settings" class="side-link">
+            <span>⚙</span> Settings
+        </a>
+
+        <button class="side-link logout-link" id="logoutBtn">
+            <span>⇥</span> Logout
+        </button>
+
+        <div class="sidebar-bottom">
+            <div class="upgrade-icon">♛</div>
+            <strong>Developer Mode</strong>
+            <p>Explore your coding journey with NexTrace.</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- PAGE HEADER -->
+
+        <section class="page-header">
+
+            <div>
+                <div class="breadcrumb">
+                    <a href="../index.html">Home</a>
+                    <span>›</span>
+                    <span>Profile</span>
+                </div>
+
+                <span class="eyebrow">YOUR DIGITAL IDENTITY</span>
+
+                <h1>My <span class="gradient-text">Profile</span></h1>
+
+                <p>
+                    Manage your account, personalize your identity
+                    and explore your developer journey.
+                </p>
+            </div>
+
+            <div class="header-orb">
+                <div class="orb-core">N</div>
+                <div class="orb-ring ring-one"></div>
+                <div class="orb-ring ring-two"></div>
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE LAYOUT -->
+
+        <section class="profile-layout">
+
+            <!-- LEFT PROFILE CARD -->
+
+            <div class="profile-column">
+
+                <div class="profile-card tilt-card" id="profileCard">
+
+                    <div class="card-light"></div>
+
+                    <div class="card-top">
+                        <span class="live-status">
+                            <i></i> DIGITAL IDENTITY
+                        </span>
+
+                        <span class="card-number">NX-USER</span>
+                    </div>
+
+                    <div class="avatar-scene" id="avatarScene">
+
+                        <div class="avatar-orbit avatar-orbit-one"></div>
+                        <div class="avatar-orbit avatar-orbit-two"></div>
+
+                        <div class="avatar-ring">
+
+                            <div class="avatar-inner">
+                                <img id="avatarImage"
+                                     src="https://ui-avatars.com/api/?name=Developer&background=101d39&color=22d3ee&size=256"
+                                     alt="Profile picture">
+                            </div>
+
+                        </div>
+
+                        <button class="camera-button" id="changePhoto"
+                                title="Change profile photo">📷</button>
+
+                    </div>
+
+                    <input type="file" id="photoInput"
+                           accept="image/*" hidden>
+
+                    <h2 id="profileName">Loading Profile...</h2>
+
+                    <p class="username" id="profileUsername">@developer</p>
+
+                    <div class="verified-status">
+                        <span>✓</span> VERIFIED DEVELOPER
+                    </div>
+
+                    <div class="active-status">
+                        <i></i> Active Account
+                    </div>
+
+                    <p class="profile-bio" id="profileBio">
+                        Developer | Programmer | Code Explorer
+                    </p>
+
+                    <div class="profile-stats">
+
+                        <div>
+                            <strong id="problemsCount">--</strong>
+                            <span>Problems</span>
+                        </div>
+
+                        <div>
+                            <strong id="projectsCount">--</strong>
+                            <span>Projects</span>
+                        </div>
+
+                        <div>
+                            <strong id="coursesCount">--</strong>
+                            <span>Courses</span>
+                        </div>
+
+                    </div>
+
+                    <button class="gradient-button" id="editProfileBtn">
+                        ✎ Edit Profile
+                    </button>
+
+                    <button class="outline-button" id="changePasswordBtn">
+                        ♙ Change Password
+                    </button>
+
+                    <div class="drag-hint">
+                        ✧ DRAG TO ROTATE · MOVE TO EXPLORE
+                    </div>
+
+                </div>
+
+
+                <!-- HOLOGRAPHIC QUOTE -->
+
+                <div class="quote-card tilt-card">
+                    <span class="quote-symbol">“</span>
+
+                    <h3>Code today.</h3>
+                    <h3 class="gradient-text">Build tomorrow.</h3>
+
+                    <span>THE NEXTRACE MINDSET</span>
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT CONTENT -->
+
+            <div class="details-column">
+
+                <!-- TABS -->
+
+                <div class="profile-tabs">
+
+                    <button class="tab-button active" data-tab="overview">
+                        ◉ Overview
+                    </button>
+
+                    <button class="tab-button" data-tab="activity">
+                        ⚡ Activity
+                    </button>
+
+                    <button class="tab-button" data-tab="achievements">
+                        ♛ Achievements
+                    </button>
+
+                    <button class="tab-button" data-tab="settings">
+                        ⚙ Settings
+                    </button>
+
+                </div>
+
+
+                <!-- OVERVIEW -->
+
+                <div class="tab-panel active" id="overview">
+
+                    <section class="info-card tilt-card">
+
+                        <div class="card-heading">
+
+                            <div class="heading-icon">♙</div>
+
+                            <div>
+                                <h3>Personal Information</h3>
+                                <p>Your personal account details</p>
+                            </div>
+
+                            <button class="edit-small" id="editInfoBtn">
+                                ✎ Edit
+                            </button>
+
+                        </div>
+
+                        <div class="info-grid">
+
+                            <div class="info-item">
+                                <span>FULL NAME</span>
+                                <strong id="infoName">--</strong>
+                            </div>
+
+                            <div class="info-item">
+                                <span>EMAIL ADDRESS</span>
+                                <strong id="infoEmail">--</strong>
+                            </div>
+
+                            <div class="info-item">
+                                <span>USERNAME</span>
+                                <strong id="infoUsername">--</strong>
+                            </div>
+
+                            <div class="info-item">
+                                <span>PHONE NUMBER</span>
+                                <strong id="infoPhone">Not provided</strong>
+                            </div>
+
+                            <div class="info-item">
+                                <span>DATE OF BIRTH</span>
+                                <strong id="infoDob">Not provided</strong>
+                            </div>
+
+                            <div class="info-item">
+                                <span>ACCOUNT ROLE</span>
+                                <strong id="infoRole">User</strong>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ACCOUNT INFORMATION -->
+
+                    <section class="info-card account-card tilt-card">
+
+                        <div class="card-heading">
+                            <div class="heading-icon purple-icon">▥</div>
+
+                            <div>
+                                <h3>Account Information</h3>
+                                <p>Your developer account overview</p>
+                            </div>
+                        </div>
+
+                        <div class="account-grid">
+
+                            <div class="account-item">
+                                <span>Member Since</span>
+                                <strong id="memberSince">--</strong>
+                            </div>
+
+                            <div class="account-item">
+                                <span>Total Submissions</span>
+                                <strong id="submissionsCount">--</strong>
+                            </div>
+
+                            <div class="account-item">
+                                <span>Account Status</span>
+                                <strong class="green-text" id="accountStatus">--</strong>
+                            </div>
+
+                            <div class="account-item">
+                                <span>Last Login</span>
+                                <strong id="lastLogin">--</strong>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- QUICK SETTINGS -->
+
+                    <div class="quick-grid" id="settings-shortcuts">
+
+                        <button class="quick-card tilt-card"
+                                data-tab-target="settings">
+
+                            <span class="quick-icon cyan-icon">♧</span>
+
+                            <div>
+                                <h4>Security</h4>
+                                <p>Manage account security</p>
+                            </div>
+
+                            <span>›</span>
+                        </button>
+
+                        <button class="quick-card tilt-card"
+                                data-tab-target="settings">
+
+                            <span class="quick-icon purple-icon">♬</span>
+
+                            <div>
+                                <h4>Notifications</h4>
+                                <p>Manage notifications</p>
+                            </div>
+
+                            <span>›</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACTIVITY -->
+
+                <div class="tab-panel" id="activity">
+
+                    <section class="info-card">
+
+                        <div class="card-heading">
+                            <div class="heading-icon">⚡</div>
+
+                            <div>
+                                <h3>Developer Activity</h3>
+                                <p>Your coding activity overview</p>
+                            </div>
+                        </div>
+
+                        <div class="activity-empty">
+                            <div>◈</div>
+                            <h3>Your Coding Journey</h3>
+                            <p>
+                                Your real coding activity will appear here
+                                when connected to your backend.
+                            </p>
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- ACHIEVEMENTS -->
+
+                <div class="tab-panel" id="achievements">
+
+                    <section class="info-card">
+
+                        <div class="card-heading">
+                            <div class="heading-icon">♛</div>
+
+                            <div>
+                                <h3>Achievements</h3>
+                                <p>Your learning milestones</p>
+                            </div>
+                        </div>
+
+                        <div class="activity-empty">
+                            <div>✧</div>
+                            <h3>Achievements</h3>
+                            <p>
+                                Your earned badges and milestones
+                                will appear here.
+                            </p>
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- SETTINGS -->
+
+                <div class="tab-panel" id="settings">
+
+                    <section class="info-card">
+
+                        <div class="card-heading">
+                            <div class="heading-icon">⚙</div>
+
+                            <div>
+                                <h3>Account Settings</h3>
+                                <p>Manage your account preferences</p>
+                            </div>
+                        </div>
+
+                        <button class="setting-row" id="settingsPassword">
+                            <span>🔒 Change Password</span>
+                            <span>›</span>
+                        </button>
+
+                        <button class="setting-row" id="settingsEdit">
+                            <span>♙ Edit Personal Information</span>
+                            <span>›</span>
+                        </button>
+
+                        <button class="setting-row" id="settingsLogout">
+                            <span>⇥ Logout from Account</span>
+                            <span>›</span>
+                        </button>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- EDIT PROFILE MODAL -->
+
+<div class="modal-overlay" id="editModal">
+
+    <div class="modal-card">
+
+        <button class="modal-close" data-close="editModal">×</button>
+
+        <span class="eyebrow">ACCOUNT CUSTOMIZATION</span>
+
+        <h2>Edit <span class="gradient-text">Profile</span></h2>
+
+        <form id="profileForm">
+
+            <label>Full Name</label>
+            <input type="text" id="editName" required maxlength="80">
+
+            <label>Username</label>
+            <input type="text" id="editUsername" maxlength="40">
+
+            <label>Phone Number</label>
+            <input type="tel" id="editPhone" maxlength="20">
+
+            <label>Date of Birth</label>
+            <input type="date" id="editDob">
+
+            <label>Bio</label>
+            <textarea id="editBio" maxlength="250"></textarea>
+
+            <button type="submit" class="gradient-button">
+                Save Changes
+            </button>
+
+            <p class="form-message" id="editMessage"></p>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- CHANGE PASSWORD MODAL -->
+
+<div class="modal-overlay" id="passwordModal">
+
+    <div class="modal-card">
+
+        <button class="modal-close" data-close="passwordModal">×</button>
+
+        <span class="eyebrow">ACCOUNT SECURITY</span>
+
+        <h2>Change <span class="gradient-text">Password</span></h2>
+
+        <form id="passwordForm">
+
+            <label>Current Password</label>
+            <input type="password" id="currentPassword" required>
+
+            <label>New Password</label>
+            <input type="password" id="newPassword" required minlength="8">
+
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword" required minlength="8">
+
+            <button type="submit" class="gradient-button">
+                Update Password
+            </button>
+
+            <p class="form-message" id="passwordMessage"></p>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+<script src="../js/profile.js"></script>
+
+</body>
+</html>

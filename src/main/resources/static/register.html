@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e5edff">
+    <meta name="description" content="Create your NexTrace account and start your coding journey.">
+    <title>NexTrace | Create Account</title>
+
+    <link rel="stylesheet" href="/css/register.css">
+    <script src="/js/register.js" defer></script>
+</head>
+<body>
+<main class="register-page">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <a class="back-link" href="/landing.html" aria-label="Back to homepage">←</a>
+
+    <header class="page-brand">
+        <span class="brand-mark">N</span>
+        <div>
+            <span class="brand-name">NexTrace</span>
+            <span class="brand-caption">CODE INTELLIGENCE</span>
+        </div>
+    </header>
+
+    <section class="register-card" id="registerCard">
+        <div class="register-content" id="registerContent">
+
+            <div class="account-icon" aria-hidden="true">
+                <svg viewBox="0 0 64 64" fill="none">
+                    <circle cx="25" cy="19" r="10" fill="currentColor"/>
+                    <path d="M7 49c0-10 8-17 18-17s18 7 18 17v3H7v-3Z" fill="currentColor"/>
+                    <path d="M48 23v20M38 33h20" stroke="#7657FF" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <div class="eyebrow">NEXTRACE · CODE INTELLIGENCE</div>
+            <h1>Create Account</h1>
+            <p class="subtitle">Join NexTrace and start your coding journey.</p>
+
+            <form id="registerForm">
+                <div class="field">
+                    <label for="fullName">Full Name</label>
+                    <div class="input-shell">
+                        <span class="field-icon" aria-hidden="true">♙</span>
+                        <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                minlength="2"
+                                maxlength="80"
+                                required
+                        >
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email Address</label>
+                    <div class="input-shell">
+                        <span class="field-icon" aria-hidden="true">✉</span>
+                        <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email address"
+                                autocomplete="email"
+                                maxlength="254"
+                                required
+                        >
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="phoneNumber">Mobile Number</label>
+                    <div class="input-shell">
+                        <span class="field-icon" aria-hidden="true">☎</span>
+                        <input
+                                type="tel"
+                                id="phoneNumber"
+                                name="phoneNumber"
+                                placeholder="Enter your 10-digit mobile number"
+                                autocomplete="tel"
+                                inputmode="numeric"
+                                pattern="[6-9][0-9]{9}"
+                                minlength="10"
+                                maxlength="10"
+                                required
+                        >
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="input-shell">
+                        <span class="field-icon" aria-hidden="true">♙</span>
+                        <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                maxlength="128"
+                                required
+                        >
+                        <button class="toggle-password" type="button"
+                                data-target="password" aria-label="Show password">◉</button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-shell">
+                        <span class="field-icon" aria-hidden="true">♙</span>
+                        <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Confirm your password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                maxlength="128"
+                                required
+                        >
+                        <button class="toggle-password" type="button"
+                                data-target="confirmPassword" aria-label="Show password">◉</button>
+                    </div>
+                </div>
+
+                <label class="terms-row" for="terms">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <span>I agree to the <a href="/terms.html">Terms</a> and
+              <a href="/privacy.html">Privacy Policy</a>.</span>
+                </label>
+
+                <button class="create-button" id="createButton" type="submit">
+                    <span class="button-label">CREATE ACCOUNT</span>
+                    <span class="button-arrow" aria-hidden="true">→</span>
+                </button>
+
+                <p class="form-message" id="formMessage" role="status"
+                   aria-live="polite"></p>
+            </form>
+
+            <div class="divider"><span>ALREADY ON NEXTRACE?</span></div>
+
+            <p class="signin-prompt">
+                Already have an account?
+                <a href="/login.html">Sign In <span aria-hidden="true">→</span></a>
+            </p>
+        </div>
+
+        <div class="success-panel" id="successPanel" hidden>
+            <div class="success-icon" aria-hidden="true">✓</div>
+            <h2>Account created!</h2>
+            <p id="successText">Your registration was successful.</p>
+            <a class="create-button success-link" href="/login.html">
+                <span>GO TO SIGN IN</span><span class="button-arrow">→</span>
+            </a>
+        </div>
+    </section>
+
+    <div class="bottom-caption">
+        <span></span> THINK · CODE · VISUALIZE <span></span>
+    </div>
+
+    <footer class="page-footer">
+        <span>© <span id="currentYear"></span> NexTrace</span>
+        <span>Built for curious minds.</span>
+    </footer>
+</main>
+</body>
+</html>

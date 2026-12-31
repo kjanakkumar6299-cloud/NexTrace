@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dce2eb">
+  <title>NexTrace | Sign In</title>
+  <link rel="stylesheet" href="/css/login.css">
+  <script src="/js/login.js" defer></script>
+</head>
+<body>
+<main class="login-page">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <a class="back-link" href="/landing.html" aria-label="Back to homepage">←</a>
+
+  <div class="page-brand">
+    <span class="brand-mark">N</span>
+    <span>NexTrace</span>
+  </div>
+
+  <section class="login-orb" id="loginContainer">
+    <div class="form-content" id="formContent">
+      <div class="brand-mini">NEXTRACE · CODE INTELLIGENCE</div>
+      <h1>SIGN IN</h1>
+      <p class="hint">Welcome back. Continue your coding journey.</p>
+
+      <form id="loginForm">
+
+        <div class="input-group">
+          <label class="sr-only" for="username">Username</label>
+          <input
+                  type="email"
+                  id="username"
+                  name="username"
+                  placeholder="Enter your email"
+                  autocomplete="username"
+                  required
+          >
+        </div>
+
+        <div class="input-group password-group">
+          <label class="sr-only" for="password">Password</label>
+          <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                  minlength="6"
+          >
+          <button
+                  type="button"
+                  class="show-password"
+                  id="togglePassword"
+                  aria-label="Show password"
+          >◉</button>
+        </div>
+
+
+        <div class="form-options">
+          <label class="remember">
+            <input type="checkbox" id="remember">
+            <span>Remember me</span>
+          </label>
+          <a href="#" id="forgotPassword">Forgot password?</a>
+        </div>
+
+        <button class="login-button" type="submit">
+          <span>Login</span>
+          <span class="button-arrow">↗</span>
+        </button>
+
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+
+      <div class="divider"><span>NEW TO NEXTRACE?</span></div>
+
+      <a class="register-link" href="/register.html">
+        Create Account <span>→</span>
+      </a>
+
+      <p class="secure-note"><span>●</span> Your coding universe awaits</p>
+    </div>
+
+    <div class="success-message" id="successMessage" hidden>
+      <div class="check-circle">✓</div>
+      <h2>Welcome back!</h2>
+      <p>Demo sign-in completed successfully.</p>
+      <a class="login-button success-link" href="/index.html">
+        Open Home Page ↗
+      </a>
+      <button class="back-to-login" id="backToLogin" type="button">
+        Back to sign in
+      </button>
+    </div>
+  </section>
+
+  <div class="bottom-caption">
+    <span class="caption-line"></span>
+    <span>THINK · CODE · VISUALIZE</span>
+    <span class="caption-line"></span>
+  </div>
+
+  <footer class="page-footer">
+    <span>© <span id="currentYear"></span> NexTrace</span>
+    <span>Built for curious minds.</span>
+  </footer>
+</main>
+</body>
+</html>

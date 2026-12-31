@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexTrace AlgoX | Solve Problem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/algox.css">
+
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+
+</head>
+
+<body>
+
+<header class="topbar">
+    <a href="index.html" class="brand">
+        <span class="brand-logo">N</span>
+        <span>NexTrace</span>
+    </a>
+
+    <span class="brand-divider"></span>
+    <span class="algox-pill">AlgoX</span>
+
+    <nav class="top-links">
+        <a href="#">Home</a>
+        <a href="#">Learn</a>
+        <a href="index.html">Practice</a>
+        <a href="index.html" class="selected">AlgoX</a>
+        <a href="#">Lab</a>
+        <a href="#">Quiz</a>
+        <a href="#">Contests</a>
+    </nav>
+
+    <div class="top-right">
+        <div class="global-search">
+            <i data-lucide="search"></i>
+            <input placeholder="Search questions, algorithms, topics...">
+        </div>
+        <button class="icon-button" aria-label="Notifications"><i data-lucide="bell"></i></button>
+        <div class="user-avatar">J</div>
+    </div>
+</header>
+
+<div class="workspace">
+
+    <aside class="sidebar">
+        <a class="side-link" href="index.html"><i data-lucide="house"></i> Dashboard</a>
+        <a class="side-link active" href="index.html">
+            <i data-lucide="code-square"></i> Problem Sets
+        </a>
+        <a class="side-link" href="#"><i data-lucide="search"></i> Explore</a>
+        <a class="side-link" href="#"><i data-lucide="network"></i> Algorithms</a>
+        <a class="side-link" href="#"><i data-lucide="box"></i> Visualize</a>
+        <a class="side-link" href="#"><i data-lucide="trophy"></i> Contests</a>
+        <a class="side-link" href="#"><i data-lucide="briefcase-business"></i> Interview Prep</a>
+        <a class="side-link" href="#"><i data-lucide="chart-no-axes-column-increasing"></i> Progress</a>
+        <a class="side-link" href="#"><i data-lucide="bookmark"></i> Bookmarks</a>
+
+        <div class="pro-card">
+            <div class="crown">♛</div>
+            <h3>AlgoX Pro</h3>
+            <p>✓ 10,000+ Questions</p>
+            <p>✓ AI Hints & Explanation</p>
+            <p>✓ Advanced 3D Visualizer</p>
+            <button>Explore Pro →</button>
+        </div>
+    </aside>
+
+    <main class="main-workspace">
+
+        <!-- QUESTION PANEL -->
+        <section class="question-panel">
+
+            <div class="breadcrumbs">Problem Sets <span>›</span> Sorting <span>›</span> Bubble Sort</div>
+
+            <div class="question-title-row">
+                <h1 id="problemTitle">Bubble Sort</h1>
+                <span class="difficulty easy">Easy</span>
+            </div>
+
+            <div class="question-meta">
+                <span>👍 92%</span>
+                <button aria-label="Bookmark"><i data-lucide="bookmark"></i></button>
+                <button aria-label="Share"><i data-lucide="share-2"></i></button>
+            </div>
+
+            <div class="question-tabs">
+                <button class="qtab active" data-qtab="problem">Problem</button>
+                <button class="qtab" data-qtab="solution">Solution</button>
+                <button class="qtab" data-qtab="discussion">Discussion</button>
+            </div>
+
+            <div id="problemContent" class="question-content">
+                <h3>Problem Description</h3>
+                <p>
+                    Given an array of integers, sort the array in ascending
+                    order using the Bubble Sort algorithm.
+                </p>
+
+                <h3>Example 1:</h3>
+                <div class="example-box">
+                    <p><strong>Input:</strong> [5, 1, 4, 2, 8]</p>
+                    <p><strong>Output:</strong> [1, 2, 4, 5, 8]</p>
+                    <p><strong>Explanation:</strong> Repeatedly compare adjacent
+                        elements and swap them when they are in the wrong order.</p>
+                </div>
+
+                <h3>Example 2:</h3>
+                <div class="example-box">
+                    <p><strong>Input:</strong> [3, 0, -1, 9, 7]</p>
+                    <p><strong>Output:</strong> [-1, 0, 3, 7, 9]</p>
+                </div>
+
+                <h3>Constraints:</h3>
+                <ul>
+                    <li>1 ≤ n ≤ 10<sup>3</sup></li>
+                    <li>-10<sup>9</sup> ≤ nums[i] ≤ 10<sup>9</sup></li>
+                </ul>
+
+                <h3>Related Topics</h3>
+                <div class="topic-tags">
+                    <span>Sorting</span>
+                    <span>Array</span>
+                    <span>Algorithm</span>
+                </div>
+            </div>
+
+            <div id="solutionContent" class="question-content hidden">
+                <h3>Algorithm Idea</h3>
+                <p>Compare adjacent elements. If the left element is larger,
+                    swap them. Repeat passes until the array is sorted.</p>
+                <h3>Complexity</h3>
+                <p>Time: O(n²) average and worst case.</p>
+                <p>Space: O(1).</p>
+            </div>
+
+            <div id="discussionContent" class="question-content hidden">
+                <h3>Discussion</h3>
+                <p>Discussion feature will be connected to the backend later.</p>
+            </div>
+        </section>
+
+        <!-- CODE EDITOR PANEL -->
+        <section class="editor-panel">
+
+            <div class="editor-tabs">
+                <button class="editor-tab active" data-editor-tab="code">⌘ Code Editor</button>
+                <button class="editor-tab" data-editor-tab="tests">Test Cases</button>
+                <button class="editor-tab" data-editor-tab="output">Output</button>
+            </div>
+
+            <div class="editor-toolbar">
+                <select id="languageSelect">
+                    <option value="java">☕ Java</option>
+                    <option value="python">🐍 Python</option>
+                    <option value="cpp">C++</option>
+                    <option value="javascript">JavaScript</option>
+                </select>
+
+                <div class="toolbar-icons">
+                    <button id="copyCode" title="Copy code"><i data-lucide="copy"></i></button>
+                    <button id="editorSettings" title="Editor settings"><i data-lucide="settings"></i></button>
+                    <button id="editorFullscreen" title="Fullscreen"><i data-lucide="maximize"></i></button>
+                </div>
+            </div>
+
+            <div id="codeEditor"></div>
+
+            <div id="testCasesPanel" class="result-panel hidden">
+                <h3>Test Cases</h3>
+                <div class="test-case">Case 1 <span>Input: [5,1,4,2,8]</span></div>
+                <div class="test-case">Case 2 <span>Input: [3,0,-1,9,7]</span></div>
+                <p>Expected output is shown for the selected problem.</p>
+            </div>
+
+            <div id="outputPanel" class="result-panel hidden">
+                <h3>Execution Output</h3>
+                <pre id="executionOutput">Run your code to see output.</pre>
+            </div>
+
+            <div class="editor-actions">
+                <button class="run-btn" id="runButton"><i data-lucide="play"></i> Run</button>
+                <button class="submit-btn" id="submitButton"><i data-lucide="check"></i> Submit</button>
+                <button class="reset-btn" id="resetButton"><i data-lucide="rotate-ccw"></i> Reset</button>
+            </div>
+
+            <div class="editor-status" id="editorStatus">Ready to code</div>
+        </section>
+
+        <!-- VISUALIZATION PANEL -->
+        <section class="visual-panel">
+
+            <div class="visual-tabs">
+                <button class="visual-tab active" data-view="visual"><i data-lucide="box"></i> 3D Visualization</button>
+                <button class="visual-tab" data-view="steps"><i data-lucide="list-ordered"></i> Step by Step</button>
+                <button class="visual-tab" data-view="animation"><i data-lucide="sparkles"></i> Animation</button>
+                <button class="visual-tab" data-view="complexity"><i data-lucide="activity"></i> Complexity</button>
+                <button class="visual-tab" data-view="dryrun"><i data-lucide="clipboard-list"></i> Dry Run</button>
+            </div>
+
+            <div class="visual-card" id="visualView">
+
+                <div class="visual-heading">
+                    <h2><span>⬡</span> Bubble Sort – 3D Visualization</h2>
+                    <span class="array-label">Array: [5, 1, 4, 2, 8]</span>
+                </div>
+
+                <div class="scene-wrap">
+                    <div id="threeScene"></div>
+
+                    <div class="execution-card">
+                        <h3>Execution Status</h3>
+                        <p id="passStatus">● Pass: 1 / 4</p>
+                        <p id="compareStatus">➜ Comparing: arr[0] & arr[1]</p>
+                        <p id="swapStatus">⇄ Swap: 5 ↔ 1</p>
+                        <p id="currentPass">◉ Current Pass: 1</p>
+                    </div>
+
+                    <div class="array-state-card">
+                        <h3>Array State</h3>
+                        <div id="arrayState"></div>
+                    </div>
+                </div>
+
+                <div class="playback">
+                    <button id="firstStep" title="First step">⏮</button>
+                    <button id="previousStep" title="Previous">◀</button>
+                    <button id="playPause" class="play-main" title="Play/Pause">Ⅱ</button>
+                    <button id="nextStep" title="Next">▶</button>
+                    <button id="lastStep" title="Last step">⏭</button>
+
+                    <select id="speedSelect">
+                        <option value="0.5">Speed: 0.5x</option>
+                        <option value="1" selected>Speed: 1x</option>
+                        <option value="1.5">Speed: 1.5x</option>
+                        <option value="2">Speed: 2x</option>
+                    </select>
+                </div>
+
+                <input id="stepSlider" class="step-slider" type="range" min="0" max="1" value="0">
+                <div class="scene-hint">Drag to rotate • Scroll to zoom • Use controls to explore</div>
+            </div>
+
+            <div id="alternateView" class="alternate-view hidden"></div>
+
+            <div class="step-explanation">
+                <h3><i data-lucide="info"></i> Step Explanation</h3>
+                <p id="stepExplanation">Step 1: Ready to compare array elements.</p>
+            </div>
+
+        </section>
+    </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/algox.js"></script>
+<script src="js/visualizer.js"></script>
+<script src="js/problem-data.js"></script>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

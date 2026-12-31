@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b1b">
+
+    <title>MemoryVerse 2 | Quiz Result</title>
+
+    <link rel="stylesheet" href="/quiz/css/result.css">
+    <script src="/quiz/js/result.js" defer></script>
+</head>
+
+<body>
+
+<!-- Background glow -->
+<div class="bg-glow glow-one"></div>
+<div class="bg-glow glow-two"></div>
+<div class="bg-glow glow-three"></div>
+
+<!-- Navbar -->
+<header class="navbar">
+    <a href="/quiz/quiz.html" class="brand">
+        <div class="brand-logo">
+            <span class="logo-left"></span>
+            <span class="logo-right"></span>
+            <span class="logo-bottom"></span>
+        </div>
+
+        <div class="brand-name">
+            Nex<span>Trace</span> <b></b>
+        </div>
+    </a>
+
+    <div class="nav-title">
+        <span class="nav-icon">🏆</span>
+        <span>Quiz Result</span>
+    </div>
+
+    <a href="/quiz/quiz.html" class="back-btn">
+        <span>←</span> Back to Quiz
+    </a>
+</header>
+
+<main class="container">
+
+    <!-- Hero section -->
+    <section class="hero">
+
+        <div class="hero-art trophy-art">
+            <div class="trophy-orbit orbit-one"></div>
+            <div class="trophy-orbit orbit-two"></div>
+
+            <div class="trophy">
+                🏆
+            </div>
+
+            <span class="spark spark-one">✦</span>
+            <span class="spark spark-two">✧</span>
+            <span class="spark spark-three">✦</span>
+        </div>
+
+        <div class="hero-content">
+            <div class="completed-badge">
+                <span class="green-dot"></span>
+                QUIZ COMPLETED
+            </div>
+
+            <h1>
+                Quiz <span>Result</span>
+            </h1>
+
+            <p>
+                Here's your performance summary and detailed answer review.
+            </p>
+        </div>
+
+        <div class="hero-art code-art">
+            <div class="code-orbit"></div>
+
+            <div class="code-card">
+                &lt;/&gt;
+            </div>
+
+            <span class="code-star">✦</span>
+            <span class="code-dot"></span>
+        </div>
+
+    </section>
+
+    <!-- Score summary -->
+    <section class="summary-panel">
+
+        <div class="summary-main">
+
+            <!-- Score ring -->
+            <div class="score-area">
+                <div class="score-ring" id="scoreRing">
+                    <div class="score-inner">
+                        <strong id="scorePercent">80%</strong>
+                        <span>Score</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Score message -->
+            <div class="summary-message">
+                <h2 id="resultGreeting">
+                    Great Job! <span>🎉</span>
+                </h2>
+
+                <p id="resultDescription">
+                    You scored 8 out of 10 questions correctly.
+                </p>
+
+                <div class="feedback-chip">
+                    <span>✦</span>
+                    <span id="resultFeedback">
+                            You have a strong understanding of the topic.
+                        </span>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon total-icon">▱</div>
+
+                    <div>
+                        <strong id="totalCount">10</strong>
+                        <span>Total Questions</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon correct-icon">✓</div>
+
+                    <div>
+                        <strong id="correctCount">8</strong>
+                        <span>Correct Answers</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon wrong-icon">×</div>
+
+                    <div>
+                        <strong id="wrongCount">2</strong>
+                        <span>Wrong Answers</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon accuracy-icon">◎</div>
+
+                    <div>
+                        <strong id="accuracyCount">80%</strong>
+                        <span>Accuracy</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-row">
+
+            <div class="progress-label">
+                <span class="progress-icon">▮</span>
+                Your Progress
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+
+            <strong id="progressPercent">80%</strong>
+        </div>
+
+    </section>
+
+    <!-- Answer review -->
+    <section class="review-section">
+
+        <div class="review-heading">
+
+            <div class="review-title">
+                <div class="review-document">▤</div>
+
+                <div>
+                    <h2>Answer Review</h2>
+                    <p>
+                        Check your answers, correct solutions, and explanations.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters">
+
+                <button class="filter-btn active" data-filter="all">
+                    <span>▦</span>
+                    All Questions
+                    <b id="allFilterCount">(10)</b>
+                </button>
+
+                <button class="filter-btn" data-filter="correct">
+                    <span>✓</span>
+                    Correct
+                    <b id="correctFilterCount">(8)</b>
+                </button>
+
+                <button class="filter-btn" data-filter="wrong">
+                    <span>×</span>
+                    Incorrect
+                    <b id="wrongFilterCount">(2)</b>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- Cards are created by JavaScript -->
+        <div class="review-list" id="reviewList"></div>
+
+    </section>
+
+    <!-- Bottom buttons -->
+    <section class="bottom-actions">
+
+        <a href="/quiz/quiz.html" class="primary-action">
+            ↻ Try Another Quiz
+        </a>
+
+        <a href="/quiz/quiz.html" class="secondary-action">
+            ← Back to Quiz
+        </a>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-brand">
+        MemoryVerse <span>2</span>
+    </div>
+
+    <p>Learn. Practice. Grow.</p>
+</footer>
+
+</body>
+</html>

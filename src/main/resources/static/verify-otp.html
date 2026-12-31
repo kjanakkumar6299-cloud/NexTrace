@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Your OTP | MemoryVerse</title>
+  <link rel="stylesheet" href="/css/verify-otp.css">
+  <script src="/js/verify-otp.js" defer></script>
+</head>
+<body>
+<main class="otp-page">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <section class="otp-card" aria-labelledby="otp-title">
+    <div class="top-glow"></div>
+
+    <div class="lock-badge" aria-hidden="true">
+      <span class="lock-icon">🔐</span>
+    </div>
+
+    <h1 id="otp-title">Verify Your OTP</h1>
+    <p class="subtitle">We've sent a 6-digit verification code to</p>
+    <p class="phone-number" id="maskedPhone">your registered mobile number</p>
+
+    <form id="verifyOtpForm" novalidate>
+      <div class="otp-inputs" role="group" aria-label="6-digit verification code">
+        <input class="otp-digit" aria-label="OTP digit 1" inputmode="numeric" autocomplete="one-time-code" maxlength="1" required>
+        <input class="otp-digit" aria-label="OTP digit 2" inputmode="numeric" maxlength="1" required>
+        <input class="otp-digit" aria-label="OTP digit 3" inputmode="numeric" maxlength="1" required>
+        <input class="otp-digit" aria-label="OTP digit 4" inputmode="numeric" maxlength="1" required>
+        <input class="otp-digit" aria-label="OTP digit 5" inputmode="numeric" maxlength="1" required>
+        <input class="otp-digit" aria-label="OTP digit 6" inputmode="numeric" maxlength="1" required>
+      </div>
+
+      <p class="message" id="otpMessage" role="status" aria-live="polite"></p>
+
+      <button class="verify-button" id="verifyButton" type="submit">
+        <span class="button-label">VERIFY OTP</span>
+        <span class="button-spinner" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <div class="resend-row">
+      <button type="button" id="resendButton" class="resend-button">RESEND OTP</button>
+      <span id="resendCountdown" class="countdown" aria-live="polite"></span>
+    </div>
+    <p class="footer-note">For your security, never share your verification code.</p>
+  </section>
+</main>
+</body>
+</html>

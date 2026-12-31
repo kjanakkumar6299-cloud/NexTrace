@@ -1,0 +1,755 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexTrace | Admin Profile</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b1020;
+      color: #e8edf8;
+      padding: 30px 16px;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: auto;
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .top h1 {
+      font-size: 25px;
+    }
+
+    .top a {
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+
+    .card {
+      background: #141c30;
+      border: 1px solid #293650;
+      border-radius: 15px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+
+    .heading {
+      font-size: 19px;
+      margin-bottom: 20px;
+    }
+
+    .avatar-area {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .avatar {
+      width: 85px;
+      height: 85px;
+      min-width: 85px;
+      border-radius: 50%;
+      background: #263b62;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #7dd3fc;
+      overflow: hidden;
+      border: 2px solid #38bdf8;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      color: #aab8d0;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #35435e;
+      background: #0c1426;
+      color: white;
+      outline: none;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #38bdf8;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 85px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 12px 18px;
+      background: #0ea5e9;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    button:hover {
+      background: #0284c7;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .upload-btn {
+      background: #7c3aed;
+    }
+
+    .upload-btn:hover {
+      background: #6d28d9;
+    }
+
+    .message {
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    .note {
+      color: #91a1bc;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    .photo-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 420px;
+    }
+
+    input[type="file"] {
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    @media(max-width: 600px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .top {
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="top">
+    <h1>Admin Profile</h1>
+    <a href="/admin/dashboard.html">← Back to Dashboard</a>
+  </div>
+
+  <!-- PERSONAL INFORMATION -->
+  <div class="card">
+
+    <h2 class="heading">Personal Information</h2>
+
+    <div class="avatar-area">
+
+      <div class="avatar" id="avatar">A</div>
+
+      <div>
+        <h3 id="displayName">Admin</h3>
+        <p class="note">Administrator Account</p>
+      </div>
+
+    </div>
+
+    <!-- PROFILE PHOTO UPLOAD -->
+    <div class="photo-section">
+
+      <label>Upload Profile Photo</label>
+
+      <input
+              type="file"
+              id="imageFile"
+              accept="image/jpeg,image/png"
+      >
+
+      <button
+              type="button"
+              class="upload-btn"
+              id="uploadImageBtn">
+        Upload Photo
+      </button>
+
+      <p class="note">
+        JPG or PNG only. Maximum size 5 MB.
+      </p>
+
+      <p class="message" id="uploadMessage"></p>
+
+    </div>
+
+    <hr style="border-color:#293650;margin:25px 0;">
+
+    <form id="profileForm">
+
+      <div class="grid">
+
+        <div class="field">
+          <label>Full Name</label>
+          <input id="fullName" required maxlength="100">
+        </div>
+
+        <div class="field">
+          <label>Email Address</label>
+          <input id="email" type="email" required>
+        </div>
+
+        <div class="field">
+          <label>Phone Number</label>
+          <input id="phoneNumber" maxlength="20">
+        </div>
+
+        <div class="field">
+          <label>Username</label>
+          <input id="username" maxlength="50">
+        </div>
+
+        <div class="field">
+          <label>Date of Birth</label>
+          <input id="dateOfBirth" type="date">
+        </div>
+
+        <div class="field">
+          <label>Profile Image URL</label>
+          <input
+                  id="profileImage"
+                  type="text"
+                  maxlength="500"
+                  placeholder="/uploads/admin/photo.jpg">
+        </div>
+
+        <div class="field full">
+          <label>Bio</label>
+          <textarea
+                  id="bio"
+                  maxlength="500"
+                  placeholder="Write something about yourself..."></textarea>
+        </div>
+
+      </div>
+
+      <button type="submit">Save Changes</button>
+
+      <p class="message" id="profileMessage"></p>
+
+    </form>
+
+  </div>
+
+  <!-- CHANGE PASSWORD -->
+  <div class="card">
+
+    <h2 class="heading">Change Password</h2>
+
+    <form id="passwordForm">
+
+      <div class="grid">
+
+        <div class="field full">
+          <label>Current Password</label>
+          <input
+                  id="currentPassword"
+                  type="password"
+                  autocomplete="current-password"
+                  required>
+        </div>
+
+        <div class="field full">
+          <label>New Password</label>
+          <input
+                  id="newPassword"
+                  type="password"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required>
+        </div>
+
+      </div>
+
+      <button type="submit">Update Password</button>
+
+      <p class="message" id="passwordMessage"></p>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script>
+
+  const API = "/api/admin/profile";
+
+  const $ = id => document.getElementById(id);
+
+  // SHOW MESSAGE
+  function showMessage(id, message, success) {
+
+    $(id).textContent = message;
+
+    $(id).style.color =
+            success ? "#4ade80" : "#f87171";
+  }
+
+  // PROFILE AVATAR
+  function setAvatar(url, name) {
+
+    const avatar = $("avatar");
+
+    avatar.innerHTML = "";
+
+    const fallbackLetter =
+            (name || "A").trim().charAt(0).toUpperCase() || "A";
+
+    if (!url || !url.trim()) {
+      avatar.textContent = fallbackLetter;
+      return;
+    }
+
+    const img = document.createElement("img");
+
+    // Cache refresh for updated profile photo
+    const imageURL = new URL(url, window.location.origin);
+    imageURL.searchParams.set("_refresh", Date.now());
+
+    img.src = imageURL.href;
+    img.alt = "Admin Profile";
+
+    img.onload = () => {
+      avatar.innerHTML = "";
+      avatar.appendChild(img);
+    };
+
+    img.onerror = () => {
+      avatar.innerHTML = "";
+      avatar.textContent = fallbackLetter;
+      console.error("Profile image could not load:", imageURL.href);
+    };
+  }
+
+  // LOAD PROFILE
+  async function loadProfile() {
+
+    try {
+
+      const response = await fetch(API, {
+        method: "GET",
+        credentials: "same-origin",
+        cache: "no-store"
+      });
+
+      const result = await response.json();
+
+      if (response.status === 401) {
+        window.location.href = "/login.html";
+        return;
+      }
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+                result.message || "Unable to load profile."
+        );
+      }
+
+      const p = result.data;
+
+      $("fullName").value = p.fullName || "";
+      $("email").value = p.email || "";
+      $("phoneNumber").value = p.phoneNumber || "";
+      $("username").value = p.username || "";
+      $("dateOfBirth").value = p.dateOfBirth || "";
+      $("profileImage").value = p.profileImage || "";
+      $("bio").value = p.bio || "";
+
+      $("displayName").textContent =
+              p.fullName || "Admin";
+
+      setAvatar(p.profileImage, p.fullName);
+
+    } catch (error) {
+
+      showMessage(
+              "profileMessage",
+              error.message,
+              false
+      );
+
+      console.error(error);
+    }
+  }
+
+  // PREVIEW PROFILE IMAGE URL
+  $("profileImage").addEventListener("input", () => {
+
+    setAvatar(
+            $("profileImage").value,
+            $("fullName").value
+    );
+  });
+
+  // PREVIEW NAME
+  $("fullName").addEventListener("input", () => {
+
+    $("displayName").textContent =
+            $("fullName").value || "Admin";
+
+    if (!$("profileImage").value) {
+      setAvatar("", $("fullName").value);
+    }
+  });
+
+  // LOCAL IMAGE PREVIEW
+  $("imageFile").addEventListener("change", () => {
+
+    const file = $("imageFile").files[0];
+
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png"].includes(file.type)) {
+
+      showMessage(
+              "uploadMessage",
+              "Only JPG and PNG images are allowed.",
+              false
+      );
+
+      $("imageFile").value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+
+      showMessage(
+              "uploadMessage",
+              "Image must be less than 5 MB.",
+              false
+      );
+
+      $("imageFile").value = "";
+      return;
+    }
+
+    const previewURL = URL.createObjectURL(file);
+
+    setAvatar(previewURL, $("fullName").value);
+
+    showMessage(
+            "uploadMessage",
+            "Image selected. Click Upload Photo.",
+            true
+    );
+  });
+
+  // UPLOAD PROFILE IMAGE
+  $("uploadImageBtn").addEventListener("click", async () => {
+
+    const file = $("imageFile").files[0];
+
+    if (!file) {
+
+      showMessage(
+              "uploadMessage",
+              "Please select an image first.",
+              false
+      );
+
+      return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("image", file);
+
+    const uploadButton = $("uploadImageBtn");
+
+    uploadButton.disabled = true;
+    uploadButton.textContent = "Uploading...";
+
+    try {
+
+      const response = await fetch(
+              API + "/upload-image",
+              {
+                method: "POST",
+                credentials: "same-origin",
+                body: formData
+              }
+      );
+
+      const result = await response.json();
+
+      if (response.status === 401) {
+        window.location.href = "/login.html";
+        return;
+      }
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+                result.message || "Image upload failed."
+        );
+      }
+
+      const p = result.data || {};
+
+      if (p.profileImage) {
+        $("profileImage").value = p.profileImage;
+      }
+
+      $("imageFile").value = "";
+
+      showMessage(
+              "uploadMessage",
+              "Profile photo uploaded successfully!",
+              true
+      );
+
+      // Fetch the saved profile again from backend
+      await loadProfile();
+
+    } catch (error) {
+
+      showMessage(
+              "uploadMessage",
+              error.message,
+              false
+      );
+
+      console.error(error);
+
+    } finally {
+
+      uploadButton.disabled = false;
+      uploadButton.textContent = "Upload Photo";
+    }
+  });
+
+  // UPDATE PROFILE
+  $("profileForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const data = {
+
+      fullName: $("fullName").value.trim(),
+
+      email: $("email").value.trim(),
+
+      phoneNumber: $("phoneNumber").value.trim(),
+
+      username: $("username").value.trim(),
+
+      dateOfBirth: $("dateOfBirth").value || null,
+
+      profileImage: $("profileImage").value.trim(),
+
+      bio: $("bio").value.trim()
+    };
+
+    try {
+
+      const response = await fetch(API, {
+
+        method: "PUT",
+
+        credentials: "same-origin",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(data)
+      });
+
+      const result = await response.json();
+
+      if (response.status === 401) {
+        window.location.href = "/login.html";
+        return;
+      }
+
+      if (!response.ok || !result.success) {
+
+        throw new Error(
+                result.message || "Profile update failed."
+        );
+      }
+
+      $("displayName").textContent =
+              result.data.fullName || "Admin";
+
+      setAvatar(
+              result.data.profileImage,
+              result.data.fullName
+      );
+
+      showMessage(
+              "profileMessage",
+              result.message,
+              true
+      );
+
+    } catch (error) {
+
+      showMessage(
+              "profileMessage",
+              error.message,
+              false
+      );
+
+      console.error(error);
+    }
+  });
+
+  // CHANGE PASSWORD
+  $("passwordForm").addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    const currentPassword =
+            $("currentPassword").value;
+
+    const newPassword =
+            $("newPassword").value;
+
+    if (newPassword.length < 8 ||
+            newPassword.length > 72) {
+
+      showMessage(
+              "passwordMessage",
+              "Password must be 8 to 72 characters.",
+              false
+      );
+
+      return;
+    }
+
+    try {
+
+      const response = await fetch(
+              API + "/change-password",
+              {
+                method: "PUT",
+
+                credentials: "same-origin",
+
+                headers: {
+                  "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                  currentPassword,
+                  newPassword
+                })
+              }
+      );
+
+      const result = await response.json();
+
+      if (response.status === 401) {
+        window.location.href = "/login.html";
+        return;
+      }
+
+      if (!response.ok || !result.success) {
+
+        throw new Error(
+                result.message || "Password update failed."
+        );
+      }
+
+      $("passwordForm").reset();
+
+      showMessage(
+              "passwordMessage",
+              result.message,
+              true
+      );
+
+    } catch (error) {
+
+      showMessage(
+              "passwordMessage",
+              error.message,
+              false
+      );
+
+      console.error(error);
+    }
+  });
+
+  // INITIAL LOAD
+  loadProfile();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b18">
+    <meta name="description" content="Test your programming skills with interactive coding quizzes on MemoryVerse.">
+    <title>MemoryVerse | Code Quiz Arena</title>
+
+    <link rel="stylesheet" href="/quiz/css/quiz.css">
+</head>
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="ambient ambient-three"></div>
+<div class="grid-overlay"></div>
+<div id="particles" class="particles"></div>
+
+<header class="topbar">
+    <a class="brand" href="/">
+        <span class="brand-icon">N</span>
+        <span>Nex<span class="brand-highlight">Trace</span></span>
+    </a>
+
+    <nav class="nav-links">
+        <a href="/index.html">Home</a>
+        <a href="#languages" class="active">Quiz Arena</a>
+        <div class="quiz-navigation">
+            <a href="/quiz/history.html">📊 Quiz History</a>
+        </div>
+
+        <div class="quiz-navigation">
+            <a href="/quiz/result.html">Result</a>
+        </div>
+<!--        <a href="#how">How to Play</a>-->
+    </nav>
+
+    <div class="top-right">
+        <span class="live-dot"></span>
+        <span class="top-status">ARENA ONLINE</span>
+    </div>
+</header>
+
+<main class="main-container">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                <span>LEVEL UP YOUR LOGIC</span>
+            </div>
+
+            <h1>
+                Enter the<br>
+                <span class="gradient-text">Code Arena</span>
+            </h1>
+
+            <p class="hero-description">
+                Challenge your coding knowledge, sharpen your logic,
+                and prove your skills across programming languages.
+            </p>
+
+            <div class="hero-actions">
+                <button class="primary-btn" id="exploreBtn">
+                    Explore Quizzes
+                    <span>↘</span>
+                </button>
+                <a class="secondary-btn" href="#how">
+                    How it works <span>→</span>
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <strong id="languageCount">16+</strong>
+                    <span>LANGUAGES</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <strong>∞</strong>
+                    <span>CHALLENGES</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <strong>01</strong>
+                    <span>YOUR NEXT LEVEL</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="orbit orbit-large"></div>
+            <div class="orbit orbit-small"></div>
+            <div class="orbit orbit-dashed"></div>
+
+            <div class="visual-card" id="visualCard">
+                <div class="visual-card-top">
+                    <div class="window-dots">
+                        <i></i><i></i><i></i>
+                    </div>
+                    <span>challenge.js</span>
+                    <span class="code-status">● LIVE</span>
+                </div>
+
+                <div class="code-display">
+                    <div><span class="line-number">01</span> <span class="code-purple">function</span> <span class="code-blue">levelUp</span>() {</div>
+                    <div><span class="line-number">02</span> &nbsp; <span class="code-purple">const</span> skills = <span class="code-green">"coding"</span>;</div>
+                    <div><span class="line-number">03</span> &nbsp; <span class="code-purple">return</span> skills + <span class="code-green">"∞"</span>;</div>
+                    <div><span class="line-number">04</span> }</div>
+                    <div class="code-cursor"></div>
+                </div>
+
+                <div class="visual-card-bottom">
+                    <span>⚡ THINK. CODE. WIN.</span>
+                    <span class="visual-xp">+XP</span>
+                </div>
+            </div>
+
+            <div class="floating-badge badge-top">
+                <span class="badge-symbol">✦</span>
+                <div>
+                    <strong>Brain Mode</strong>
+                    <small>ACTIVATED</small>
+                </div>
+            </div>
+
+            <div class="floating-badge badge-bottom">
+                <span class="badge-symbol purple-symbol">⌘</span>
+                <div>
+                    <strong>Code Master</strong>
+                    <small>UNLOCK YOUR SKILLS</small>
+                </div>
+            </div>
+
+            <div class="visual-glow"></div>
+        </div>
+    </section>
+
+    <!-- LANGUAGE SECTION -->
+    <section class="language-section" id="languages">
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    <span>CHOOSE YOUR BATTLE</span>
+                </div>
+                <h2>Pick your <span class="gradient-text">language</span></h2>
+                <p>Select a coding language and start your challenge.</p>
+            </div>
+
+            <div class="language-total">
+                <span id="visibleCount">16</span>
+                <small>QUIZ TOPICS</small>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <div class="search-box">
+                <span class="search-icon">⌕</span>
+                <input
+                        type="search"
+                        id="languageSearch"
+                        placeholder="Search language..."
+                        autocomplete="off"
+                >
+                <kbd>⌘ K</kbd>
+            </div>
+
+            <div class="filter-list" id="filterList">
+                <button class="filter-chip active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="programming">Programming</button>
+                <button class="filter-chip" data-filter="web">Web</button>
+                <button class="filter-chip" data-filter="database">Database</button>
+                <button class="filter-chip" data-filter="concepts">Concepts</button>
+            </div>
+        </div>
+
+        <div class="language-grid" id="languageGrid"></div>
+
+        <div class="empty-state hidden" id="emptyState">
+            <div class="empty-icon">⌕</div>
+            <h3>No language found</h3>
+            <p>Try searching with another name.</p>
+        </div>
+    </section>
+
+    <!-- HOW TO PLAY -->
+    <section class="how-section" id="how">
+        <div class="how-heading">
+            <div class="eyebrow">
+                <span class="eyebrow-line"></span>
+                <span>YOUR JOURNEY</span>
+            </div>
+            <h2>How to <span class="gradient-text">play</span></h2>
+        </div>
+
+        <div class="steps-grid">
+            <article class="step-card">
+                <span class="step-number">01</span>
+                <div class="step-icon">⌘</div>
+                <h3>Choose Language</h3>
+                <p>Select the language or topic you want to practice.</p>
+            </article>
+
+            <article class="step-card">
+                <span class="step-number">02</span>
+                <div class="step-icon">⚙</div>
+                <h3>Set Your Level</h3>
+                <p>Pick difficulty and the number of questions.</p>
+            </article>
+
+            <article class="step-card">
+                <span class="step-number">03</span>
+                <div class="step-icon">⚡</div>
+                <h3>Beat the Quiz</h3>
+                <p>Answer correctly, track your score, and level up.</p>
+            </article>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <a class="brand footer-brand" href="/">
+            <span class="brand-icon">M</span>
+            <span>Memory<span class="brand-highlight">Verse</span></span>
+        </a>
+        <p>Build your mind. One challenge at a time.</p>
+        <span class="footer-copy">© <span id="year"></span> MemoryVerse</span>
+    </footer>
+</main>
+
+<!-- QUIZ MODAL -->
+<div class="modal-backdrop hidden" id="quizModal">
+    <section class="quiz-modal" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+        <button class="modal-close" id="closeModal" aria-label="Close quiz">×</button>
+
+        <div class="modal-glow"></div>
+
+        <div class="quiz-setup" id="quizSetup">
+            <div class="modal-icon" id="selectedIcon">☕</div>
+            <div class="eyebrow centered-eyebrow">READY FOR THE CHALLENGE?</div>
+            <h2 id="quizTitle">Java Quiz</h2>
+            <p class="modal-description">Configure your challenge and begin.</p>
+
+            <div class="setup-fields">
+                <label>
+                    Difficulty
+                    <select id="difficultySelect">
+                        <option value="Easy">Easy</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </label>
+
+                <label>
+                    Questions
+                    <select id="questionCount">
+                        <option value="5">5 Questions</option>
+                        <option value="10" selected>10 Questions</option>
+                        <option value="15">15 Questions</option>
+                    </select>
+                </label>
+            </div>
+
+            <button class="primary-btn full-btn" id="startQuizBtn">
+                Start Challenge <span>→</span>
+            </button>
+            <p class="setup-note">Choose your answers carefully. Good luck!</p>
+        </div>
+
+        <div class="quiz-play hidden" id="quizPlay">
+            <div class="quiz-topline">
+                <span id="quizLanguageLabel">JAVA</span>
+                <span class="timer" id="quizTimer">⏱ 00:30</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="quizProgress"></div>
+            </div>
+
+            <div class="question-meta">
+                <span id="questionNumber">QUESTION 1 / 5</span>
+                <span id="questionDifficulty">MEDIUM</span>
+            </div>
+
+            <h3 class="question-text" id="questionText"></h3>
+            <div class="answer-list" id="answerList"></div>
+
+            <div class="quiz-play-footer">
+                <span id="quizScore">Score: 0</span>
+                <button class="primary-btn" id="nextQuestionBtn" disabled>
+                    Next Question <span>→</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="quiz-result hidden" id="quizResult">
+            <div class="result-ring">
+                <div>
+                    <strong id="resultPercent">0%</strong>
+                    <small>YOUR SCORE</small>
+                </div>
+            </div>
+            <div class="eyebrow centered-eyebrow">CHALLENGE COMPLETED</div>
+            <h2 id="resultTitle">Well played!</h2>
+            <p id="resultMessage">Keep practicing to improve your score.</p>
+
+            <div class="result-stats">
+                <div><strong id="resultCorrect">0</strong><span>Correct</span></div>
+                <div><strong id="resultWrong">0</strong><span>Incorrect</span></div>
+                <div><strong id="resultTotal">0</strong><span>Total</span></div>
+            </div>
+
+            <button class="primary-btn full-btn" id="retryQuizBtn">
+                Try Again <span>↻</span>
+            </button>
+            <button class="text-btn" id="backToLanguagesBtn">Choose another language</button>
+        </div>
+    </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/quiz/js/quiz.js"></script>
+</body>
+</html>

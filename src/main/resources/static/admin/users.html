@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#050b19">
+    <title>MemoryVerse | User Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="particles" id="particles"></div>
+
+<div class="app-shell">
+
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="/admin/dashboard.html">
+            <div class="brand-cube">⬡</div>
+            <div>
+                <strong>Memory<span>Verse</span></strong>
+                <small>ADMIN PANEL</small>
+            </div>
+        </a>
+
+        <button class="mobile-close" id="closeSidebar">×</button>
+
+        <nav class="navigation">
+            <div class="nav-label">MAIN MENU</div>
+
+            <a class="nav-link" href="/admin/dashboard.html">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a class="nav-link active" href="/admin/users.html">
+                <span>♙</span> Users
+            </a>
+
+            <a class="nav-link" href="/admin/courses.html">
+                <span>▤</span> Courses
+            </a>
+
+            <a class="nav-link" href="/admin/problems.html">
+                <span>⌘</span> Problems
+            </a>
+
+            <a class="nav-link" href="#usersTable">
+                <span>▷</span> User Records
+            </a>
+
+            <a class="nav-link" href="/admin/analytics.html">
+                <span>▥</span> Analytics
+            </a>
+
+            <div class="nav-label">SYSTEM</div>
+            <a class="nav-link" href="/admin/dashboard.html#system">
+                <span>◉</span> System Status
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="cube-art">
+                <div class="cube-3d">⬡</div>
+                <strong>MemoryVerse</strong>
+                <small>VISUALIZE · RUN · LEARN</small>
+            </div>
+
+            <div class="admin-mini">
+                <div class="avatar" id="sidebarAvatar">A</div>
+                <div>
+                    <strong id="sidebarAdminName">Administrator</strong>
+                    <small>Super Admin</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <button class="menu-button" id="menuButton">☰</button>
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input type="search" id="globalSearch"
+                       placeholder="Search users...">
+            </div>
+
+            <div class="top-actions">
+                <span class="live-indicator"><i></i> LIVE</span>
+                <button class="icon-button" id="refreshButton">↻</button>
+                <div class="top-avatar" id="topAvatar">A</div>
+                <div class="top-admin">
+                    <strong id="topAdminName">Admin</strong>
+                    <small>Super Admin</small>
+                </div>
+                <button class="logout-button" id="logoutButton">Logout ↗</button>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <div class="welcome-banner users-hero">
+                <div class="welcome-content">
+                    <span class="eyebrow">ADMINISTRATION / USERS</span>
+                    <h1>User <span>Management</span> 👥</h1>
+                    <p>Manage and monitor registered MemoryVerse accounts.</p>
+
+                    <div class="welcome-meta">
+                        <span>◉ <b id="totalLabel">Loading users...</b></span>
+                        <span class="online-text"><i></i> Admin Access</span>
+                    </div>
+                </div>
+
+                <div class="hero-orb">
+                    <div class="orb-ring ring-one"></div>
+                    <div class="orb-ring ring-two"></div>
+                    <div class="orb-core">USERS</div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ACCOUNT OVERVIEW</span>
+                    <h2>Users Overview</h2>
+                </div>
+                <span class="updated-label" id="lastUpdated">Not updated</span>
+            </div>
+
+            <div class="stats-grid users-stats">
+
+                <article class="stat-card cyan tilt-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">♙</div>
+                        <span class="stat-tag">ACCOUNTS</span>
+                    </div>
+                    <p>Total Registered</p>
+                    <h2 id="totalUsers">—</h2>
+                    <small>All registered accounts</small>
+                </article>
+
+                <article class="stat-card teal tilt-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">♧</div>
+                        <span class="stat-tag">USERS</span>
+                    </div>
+                    <p>Standard Users</p>
+                    <h2 id="normalUsers">—</h2>
+                    <small>Role: USER</small>
+                </article>
+
+                <article class="stat-card purple tilt-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">♜</div>
+                        <span class="stat-tag">ADMIN</span>
+                    </div>
+                    <p>Administrators</p>
+                    <h2 id="adminUsers">—</h2>
+                    <small>Role: ADMIN</small>
+                </article>
+
+                <article class="stat-card blue tilt-card">
+                    <div class="stat-top">
+                        <div class="stat-icon">◷</div>
+                        <span class="stat-tag">ACTIVITY</span>
+                    </div>
+                    <p>Recent Logins</p>
+                    <h2 id="recentLogins">—</h2>
+                    <small>Logged in within 30 days</small>
+                </article>
+
+            </div>
+
+            <section class="panel users-management-panel" id="usersTable">
+
+                <div class="panel-heading users-heading">
+                    <div>
+                        <span class="panel-icon">♧</span>
+                        <div>
+                            <h3>All Registered Users</h3>
+                            <small>Live records from user_accounts database</small>
+                        </div>
+                    </div>
+
+                    <button class="view-all" id="exportButton">
+                        ↓ Export CSV
+                    </button>
+                </div>
+
+                <div class="users-toolbar">
+                    <div class="users-search">
+                        <span>⌕</span>
+                        <input type="search" id="userSearch"
+                               placeholder="Search name, email or username...">
+                    </div>
+
+                    <select id="roleFilter" class="role-filter">
+                        <option value="ALL">All Roles</option>
+                        <option value="USER">Users</option>
+                        <option value="ADMIN">Admins</option>
+                    </select>
+
+                    <button class="icon-button" id="clearFilters"
+                            title="Clear filters">↺</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table class="management-table">
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Joined Date</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="7" class="loading-cell">
+                                Loading database users...
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="paginationInfo">Loading...</span>
+
+                    <div class="pagination">
+                        <button id="previousPage" disabled>←</button>
+                        <span id="pageNumber">1 / 1</span>
+                        <button id="nextPage" disabled>→</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer class="footer-note">
+                <span>© 2026 MemoryVerse Admin Panel</span>
+                <span>Secure User Management</span>
+            </footer>
+
+        </section>
+    </main>
+</div>
+
+<div class="modal-overlay" id="userModal">
+    <div class="user-modal">
+        <button class="modal-close" id="closeModal">×</button>
+
+        <span class="eyebrow">USER INFORMATION</span>
+        <div class="modal-avatar" id="modalAvatar">U</div>
+
+        <h2 id="modalName">User Name</h2>
+        <p id="modalEmail">user@example.com</p>
+
+        <div class="modal-details">
+            <div><span>User ID</span><strong id="modalId">—</strong></div>
+            <div><span>Username</span><strong id="modalUsername">—</strong></div>
+            <div><span>Phone</span><strong id="modalPhone">—</strong></div>
+            <div><span>Role</span><strong id="modalRole">—</strong></div>
+            <div><span>Member Since</span><strong id="modalJoined">—</strong></div>
+            <div><span>Last Login</span><strong id="modalLogin">—</strong></div>
+        </div>
+
+        <span class="modal-security-note">
+            <i></i> Account details are read-only in this version.
+        </span>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/js/users.js" defer></script>
+</body>
+</html>

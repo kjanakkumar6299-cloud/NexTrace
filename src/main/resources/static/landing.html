@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NexTrace - Build, Debug, Understand and Master Code.">
+    <title>NexTrace | Code Intelligence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/landing.css">
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-glow glow-one"></div>
+<div class="bg-glow glow-two"></div>
+<div class="grid-bg"></div>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="nav-container">
+
+        <a href="landing.html" class="logo">
+            <div class="logo-icon">&lt;/&gt;</div>
+            <div class="logo-text">
+                <span>Nex<span>Trace</span></span>
+                <small>CODE INTELLIGENCE</small>
+            </div>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home" class="active">Home</a>
+            <a href="features.html">Features</a>
+            <a href="#workspace">Workspace</a>
+            <a href="#debugger">Debugger</a>
+            <a href="#memory">Memory</a>
+            <a href="#practice">Practice</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="register.html" class="register-btn">Register ↗</a>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+    </div>
+</header>
+
+
+<!-- HERO SECTION -->
+<main>
+
+    <section class="hero section-container" id="home">
+
+        <div class="hero-content">
+
+            <div class="welcome-badge">
+                <span class="online-dot"></span>
+                WELCOME TO NEXTRACE
+            </div>
+
+            <h1>
+                Build. Debug.<br>
+                Understand.<br>
+                <span class="gradient-text">Master Code.</span>
+            </h1>
+
+            <p class="hero-description">
+                NexTrace is an interactive coding platform that helps you
+                write, run, debug and visualize code execution with powerful
+                tools like memory visualization, AI code analysis and
+                step-by-step debugging.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="register.html" class="primary-btn">
+                    Get Started Free <span>→</span>
+                </a>
+
+                <a href="#features" class="secondary-btn">
+                    <span>▷</span> Explore Features
+                </a>
+            </div>
+
+            <div class="hero-benefits">
+                <span>✓ No Setup Required</span>
+                <span>✓ Multiple Languages</span>
+                <span>✓ Free to Use</span>
+            </div>
+
+        </div>
+
+
+        <!-- CODE EDITOR VISUAL -->
+        <div class="hero-visual" id="workspace">
+
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+
+            <div class="floating-card run-card">
+                <div class="floating-icon purple">⌘</div>
+                <strong>Run Code</strong>
+                <small>Instantly</small>
+            </div>
+
+            <div class="floating-card ai-card">
+                <div class="floating-icon green">✧</div>
+                <strong>AI Code</strong>
+                <small>Doctor</small>
+            </div>
+
+            <div class="editor-window">
+
+                <div class="editor-topbar">
+                    <div class="window-dots">
+                        <i></i><i></i><i></i>
+                    </div>
+                    <span>main.java</span>
+                    <span class="editor-status">● ONLINE</span>
+                </div>
+
+                <div class="language-tabs">
+                    <span class="selected">Java</span>
+                    <span>Python</span>
+                    <span>C</span>
+                    <span>C++</span>
+                </div>
+
+                <div class="editor-body">
+                    <div class="code-area">
+                        <div><em>01</em> <b>public class</b> Main {</div>
+                        <div><em>02</em> &nbsp; <b>public static void</b> main(String[] args) {</div>
+                        <div><em>03</em> &nbsp;&nbsp; <b>int</b> score = <strong>100</strong>;</div>
+                        <div class="active-line"><em>04</em> &nbsp;&nbsp; System.out.println(score);</div>
+                        <div><em>05</em> &nbsp; }</div>
+                        <div><em>06</em> }</div>
+                    </div>
+
+                    <div class="editor-tools">
+                        <button class="tool-run" id="demoRun">▶ Run Code</button>
+                        <button>◉ Debug</button>
+                        <button>▣ Memory View</button>
+
+                        <div class="output-box">
+                            <strong>Output</strong>
+                            <p id="demoOutput">100</p>
+                            <small>Program ready.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="editor-footer">
+                    <span>● Java</span>
+                    <span>Line 04 : 20</span>
+                </div>
+
+            </div>
+
+            <div class="floating-card memory-card">
+                <div class="floating-icon purple">▱</div>
+                <strong>Visualize</strong>
+                <small>Memory</small>
+            </div>
+
+            <div class="floating-card debug-card">
+                <div class="floating-icon blue">⚙</div>
+                <strong>Debug</strong>
+                <small>Step by Step</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATS -->
+    <section class="stats section-container">
+
+        <div class="stat-item">
+            <div class="stat-icon blue">♟</div>
+            <div>
+                <h2>10K+</h2>
+                <p>Active Learners</p>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon purple">▤</div>
+            <div>
+                <h2>50+</h2>
+                <p>Coding Problems</p>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon green">&lt;/&gt;</div>
+            <div>
+                <h2>5+</h2>
+                <p>Programming Languages</p>
+            </div>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-icon violet">◷</div>
+            <div>
+                <h2>24/7</h2>
+                <p>Platform Access</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features-section section-container" id="features">
+
+        <div class="section-heading">
+            <div class="welcome-badge">
+                <span class="online-dot"></span>
+                POWERFUL FEATURES
+            </div>
+
+            <h2>Everything You Need to <span class="gradient-text">Master Coding</span></h2>
+
+            <p>
+                A complete coding environment with powerful tools
+                to understand how your code works.
+            </p>
+        </div>
+
+
+        <div class="features-grid">
+
+            <article class="feature-card blue-card" id="workspace-feature">
+                <div class="feature-icon">⌘</div>
+                <h3>Online Code Editor</h3>
+                <p>Write, run and test code in multiple programming languages with a responsive editor.</p>
+                <a href="login.html">Explore Workspace →</a>
+            </article>
+
+            <article class="feature-card purple-card" id="memory">
+                <div class="feature-icon">▱</div>
+                <h3>Memory Visualization</h3>
+                <p>Visualize stack, heap and variable values step by step during execution.</p>
+                <a href="memory.html">Explore Memory →</a>
+            </article>
+
+            <article class="feature-card green-card">
+                <div class="feature-icon">✧</div>
+                <h3>AI Code Doctor</h3>
+                <p>Get code analysis, suggestions and error explanations to improve code quality.</p>
+                <a href="login.html">Explore AI Tools →</a>
+            </article>
+
+            <article class="feature-card orange-card" id="debugger">
+                <div class="feature-icon">▶</div>
+                <h3>Step Debugger</h3>
+                <p>Debug your code line by line and understand how your program executes.</p>
+                <a href="login.html">Explore Debugger →</a>
+            </article>
+
+            <article class="feature-card pink-card" id="practice">
+                <div class="feature-icon">◎</div>
+                <h3>Practice Problems</h3>
+                <p>Solve DSA problems and improve your programming skills with practical coding.</p>
+                <a href="login.html">Start Practice →</a>
+            </article>
+
+            <article class="feature-card cyan-card">
+                <div class="feature-icon">🌐</div>
+                <h3>Multi-Language Support</h3>
+                <p>Learn and execute Java, Python, C, C++, JavaScript and more.</p>
+                <a href="#languages">View Languages →</a>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="workflow section-container" id="about">
+
+        <div class="workflow-left">
+
+            <div class="welcome-badge">
+                <span class="online-dot"></span>
+                SIMPLE STEPS
+            </div>
+
+            <h2>How It Works?</h2>
+            <p>Start learning and exploring code in just a few steps.</p>
+
+            <div class="steps">
+
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h3>Sign Up</h3>
+                        <p>Create your free account</p>
+                    </div>
+                </div>
+
+                <span class="step-arrow">→</span>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h3>Write Code</h3>
+                        <p>Use our online editor</p>
+                    </div>
+                </div>
+
+                <span class="step-arrow">→</span>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h3>Run & Debug</h3>
+                        <p>Execute your code</p>
+                    </div>
+                </div>
+
+                <span class="step-arrow">→</span>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <h3>Visualize</h3>
+                        <p>See memory and understand</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- LANGUAGES -->
+        <div class="languages" id="languages">
+
+            <div class="welcome-badge">SUPPORTED LANGUAGES</div>
+
+            <h3>Multiple Languages Supported</h3>
+
+            <div class="language-grid">
+                <div class="language-item"><span>☕</span>Java</div>
+                <div class="language-item"><span>🐍</span>Python</div>
+                <div class="language-item"><span>🔷</span>C</div>
+                <div class="language-item"><span>🔹</span>C++</div>
+                <div class="language-item"><span>🟨</span>JavaScript</div>
+                <div class="language-item"><span>🔵</span>TypeScript</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+    <section class="cta-section section-container">
+
+        <div class="cta-icon">🚀</div>
+
+        <div class="cta-content">
+            <h2>Ready to Start Your Coding Journey?</h2>
+            <p>Join NexTrace and explore the power of code intelligence.</p>
+        </div>
+
+        <div class="cta-buttons">
+            <a href="login.html" class="secondary-btn">Login Now →</a>
+            <a href="register.html" class="primary-btn">Create Free Account →</a>
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+
+        <a href="landing.html" class="logo">
+            <div class="logo-icon">&lt;/&gt;</div>
+            <div class="logo-text">
+                <span>Nex<span>Trace</span></span>
+                <small>CODE INTELLIGENCE</small>
+            </div>
+        </a>
+
+        <p>Build. Debug. Understand. Master Code.</p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+
+        <div class="footer-bottom">
+            © <span id="currentYear"></span> NexTrace. All rights reserved.
+        </div>
+
+    </div>
+</footer>
+
+
+<script src="js/landing.js"></script>
+</body>
+</html>

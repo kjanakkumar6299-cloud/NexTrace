@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1220">
+
+  <title>NexTrace | Code Studio</title>
+
+  <link rel="stylesheet" href="code-editor.css">
+
+  <!-- Monaco Editor -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+</head>
+
+<body>
+
+<div class="ide">
+
+  <!-- TOP NAVBAR -->
+  <header class="topbar">
+
+    <a href="../index.html" class="brand">
+      <div class="logo">N</div>
+      <div>
+        <strong>NEXTRACE</strong>
+        <small>ALGOX CODE STUDIO</small>
+      </div>
+    </a>
+
+    <div class="top-center">
+      <span id="projectName">My Workspace</span>
+      <span>/</span>
+      <span id="activeFile">main.py</span>
+    </div>
+
+    <div class="top-actions">
+      <button id="saveBtn" title="Save workspace">Save</button>
+      <button id="downloadBtn" title="Download file">↓</button>
+      <button id="themeBtn" title="Change theme">◐</button>
+      <button id="runBtn" class="run-btn">▶ Run</button>
+    </div>
+
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace">
+
+    <!-- ACTIVITY BAR -->
+    <aside class="activity">
+      <button class="activity-btn active" data-view="explorer" title="Explorer">▤</button>
+      <button class="activity-btn" data-view="search" title="Search">⌕</button>
+      <button class="activity-btn" data-view="settings" title="Settings">⚙</button>
+    </aside>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-title">
+        <span id="sidebarTitle">EXPLORER</span>
+
+        <div class="file-actions">
+          <button id="newFileBtn" title="New file">＋</button>
+          <button id="newFolderBtn" title="New folder">📁</button>
+          <button id="deleteFileBtn" title="Delete file">×</button>
+        </div>
+      </div>
+
+      <div id="explorerView">
+        <div class="folder-title">▼ NEXTRACE WORKSPACE</div>
+        <div id="fileList"></div>
+      </div>
+
+      <div id="searchView" class="hidden sidebar-content">
+        <input id="searchInput" placeholder="Search in open files...">
+        <div id="searchResults"></div>
+      </div>
+
+      <div id="settingsView" class="hidden sidebar-content">
+        <p>EDITOR SETTINGS</p>
+
+        <label>
+          Font Size
+          <input type="number" id="fontSize" value="14" min="10" max="30">
+        </label>
+
+        <label>
+          Minimap
+          <input type="checkbox" id="minimapToggle">
+        </label>
+
+        <label>
+          Word Wrap
+          <input type="checkbox" id="wrapToggle" checked>
+        </label>
+      </div>
+
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="main-area">
+
+      <!-- MODE BAR -->
+      <div class="modebar">
+
+        <button id="programModeBtn" class="mode-btn active">
+          <span>⌨</span> Code IDE
+        </button>
+
+        <button id="webModeBtn" class="mode-btn">
+          <span>🌐</span> Web Studio
+        </button>
+
+        <div class="mode-spacer"></div>
+
+        <span id="connectionStatus">Connecting...</span>
+
+      </div>
+
+      <!-- PROGRAMMING EDITOR -->
+      <section id="programMode" class="program-mode">
+
+        <div class="editor-toolbar">
+
+          <div class="tabs">
+            <div class="tab active">
+              <span id="fileIcon">🐍</span>
+              <span id="tabName">main.py</span>
+            </div>
+          </div>
+
+          <div class="toolbar-actions">
+
+            <select id="languageSelect">
+              <option value="">Loading runtimes...</option>
+            </select>
+
+            <button id="fullscreenBtn" title="Fullscreen">⛶</button>
+
+          </div>
+
+        </div>
+
+        <div class="breadcrumb">
+          <span>workspace</span>
+          <span>/</span>
+          <strong id="breadcrumbFile">main.py</strong>
+        </div>
+
+        <div id="editor" class="editor">
+          <div class="loading">Loading Monaco Editor...</div>
+        </div>
+
+      </section>
+
+      <!-- WEB DEVELOPMENT STUDIO -->
+      <section id="webMode" class="web-mode hidden">
+
+        <div class="web-toolbar">
+          <strong>WEB DEVELOPMENT STUDIO</strong>
+
+          <button id="previewBtn" class="run-btn">
+            ▶ Run Preview
+          </button>
+        </div>
+
+        <div class="web-grid">
+
+          <div class="web-editors">
+
+            <div class="web-panel">
+              <div class="web-label html-label">HTML</div>
+              <div id="htmlEditor" class="web-editor"></div>
+            </div>
+
+            <div class="web-panel">
+              <div class="web-label css-label">CSS</div>
+              <div id="cssEditor" class="web-editor"></div>
+            </div>
+
+            <div class="web-panel">
+              <div class="web-label js-label">JAVASCRIPT</div>
+              <div id="jsEditor" class="web-editor"></div>
+            </div>
+
+          </div>
+
+          <div class="preview-panel">
+
+            <div class="preview-heading">
+              <strong>LIVE PREVIEW</strong>
+              <span id="previewStatus">Ready</span>
+            </div>
+
+            <iframe
+                    id="previewFrame"
+                    title="NexTrace Website Preview"
+                    sandbox="allow-scripts allow-forms allow-modals"
+                    referrerpolicy="no-referrer">
+            </iframe>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- BOTTOM TERMINAL -->
+      <section class="terminal">
+
+        <div class="terminal-header">
+
+          <div class="terminal-tabs">
+
+            <button class="terminal-tab active" data-panel="output">
+              OUTPUT
+            </button>
+
+            <button class="terminal-tab" data-panel="input">
+              INPUT
+            </button>
+
+            <button class="terminal-tab" data-panel="problems">
+              PROBLEMS
+            </button>
+
+            <button class="terminal-tab" data-panel="webconsole">
+              CONSOLE
+            </button>
+
+          </div>
+
+          <span id="executionStatus">Ready</span>
+
+          <button id="clearTerminalBtn">Clear</button>
+
+        </div>
+
+        <div id="outputPanel" class="terminal-panel active">
+          <pre id="output">Welcome to NexTrace Code Studio.</pre>
+        </div>
+
+        <div id="inputPanel" class="terminal-panel">
+          <textarea id="stdin" placeholder="Enter program input here..."></textarea>
+        </div>
+
+        <div id="problemsPanel" class="terminal-panel">
+          <pre id="problems">No problems detected.</pre>
+        </div>
+
+        <div id="webconsolePanel" class="terminal-panel">
+          <pre id="webConsole">Web console ready.</pre>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- STATUS BAR -->
+  <footer class="statusbar">
+    <span>● NEXTRACE</span>
+    <span id="cursorPosition">Ln 1, Col 1</span>
+    <span id="editorLanguage">Python</span>
+    <span>UTF-8</span>
+    <span>Monaco Editor</span>
+  </footer>
+
+</div>
+
+<!-- Application JavaScript -->
+<script src="code-editor.js"></script>
+
+</body>
+</html>

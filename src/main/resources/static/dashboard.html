@@ -1,0 +1,1102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexTrace | User Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root {
+      --bg: #030b18;
+      --panel: #07172a;
+      --panel2: #0a2038;
+      --border: #173957;
+      --cyan: #00d9ff;
+      --purple: #a855f7;
+      --green: #00e6a0;
+      --text: #e8f4ff;
+      --muted: #89a9c3;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      position: fixed;
+      width: 255px;
+      height: 100vh;
+      background: #041120;
+      border-right: 1px solid var(--border);
+      padding: 25px 16px;
+      display: flex;
+      flex-direction: column;
+      z-index: 20;
+      transition: .3s;
+    }
+
+    .logo {
+      font-size: 27px;
+      font-weight: 800;
+      margin: 5px 8px 45px;
+      color: white;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: var(--cyan);
+    }
+
+    .logo-icon {
+      color: var(--cyan);
+      margin-right: 8px;
+    }
+
+    .menu-label {
+      color: #54738e;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin: 20px 12px 12px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 13px;
+      margin-bottom: 6px;
+      border-radius: 9px;
+      color: #b5c9dc;
+      text-decoration: none;
+      font-size: 13px;
+      transition: .25s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--cyan);
+      background: rgba(0,217,255,.10);
+      border: 1px solid rgba(0,217,255,.25);
+      box-shadow: 0 0 15px rgba(0,217,255,.08);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    .user-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg,#00cfff,#853cff);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: white;
+    }
+
+    /* MAIN */
+
+    .main {
+      margin-left: 255px;
+      padding: 0 27px 35px;
+    }
+
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      gap: 15px;
+    }
+
+    .top-title {
+      font-weight: 700;
+      font-size: 17px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .search {
+      width: 270px;
+      padding: 11px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: white;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: var(--cyan);
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 21px;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      color: white;
+      border: 0;
+      font-size: 25px;
+    }
+
+    /* HERO */
+
+    .hero {
+      margin-top: 25px;
+      min-height: 285px;
+      background:
+              radial-gradient(ellipse at 80% 40%,rgba(113,48,255,.25),transparent 45%),
+              radial-gradient(ellipse at 60% 100%,rgba(0,217,255,.13),transparent 45%),
+              linear-gradient(120deg,#071a30,#061226);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      padding: 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 550px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-size: clamp(25px,3vw,36px);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: var(--cyan);
+    }
+
+    .hero p {
+      color: #a5bed5;
+      line-height: 1.7;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      padding: 13px 20px;
+      border-radius: 9px;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(110deg,#a855f7,#008dff);
+      color: white;
+      box-shadow: 0 0 20px rgba(125,60,255,.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 22px rgba(0,217,255,.25);
+    }
+
+    .hero-visual {
+      position: relative;
+      width: 340px;
+      height: 220px;
+      display: grid;
+      place-items: center;
+      perspective: 800px;
+    }
+
+    .holo {
+      width: 190px;
+      height: 130px;
+      background: linear-gradient(135deg,rgba(0,217,255,.2),rgba(168,85,247,.2));
+      border: 2px solid var(--cyan);
+      border-radius: 18px;
+      box-shadow: 0 0 40px rgba(0,217,255,.25);
+      transform: rotateY(-20deg) rotateX(12deg);
+      display: grid;
+      place-items: center;
+      font-size: 68px;
+      color: var(--cyan);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 290px;
+      height: 100px;
+      border: 2px solid rgba(168,85,247,.8);
+      border-radius: 50%;
+      transform: rotate(-20deg);
+      box-shadow: 0 0 18px rgba(168,85,247,.3);
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotateY(-20deg) rotateX(12deg); }
+      50% { transform: translateY(-13px) rotateY(-10deg) rotateX(16deg); }
+    }
+
+    /* FEATURE CARDS */
+
+    .section-heading {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 30px 0 17px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 15px;
+    }
+
+    .feature-card {
+      min-height: 130px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 19px;
+      background: var(--panel);
+      cursor: pointer;
+      transition: .3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right,rgba(0,217,255,.13),transparent 65%);
+      pointer-events: none;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--cyan);
+      box-shadow: 0 8px 28px rgba(0,217,255,.1);
+    }
+
+    .feature-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .feature-card h3 {
+      font-size: 14px;
+      margin-bottom: 7px;
+    }
+
+    .feature-card p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .cyan { color: var(--cyan); }
+    .purple { color: #c084fc; }
+    .green { color: var(--green); }
+    .pink { color: #f472b6; }
+
+    /* STATISTICS */
+
+    .middle-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 17px;
+      margin-top: 20px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      min-width: 0;
+    }
+
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 19px;
+      gap: 10px;
+    }
+
+    .panel-heading h3 {
+      font-size: 15px;
+    }
+
+    .panel-heading a {
+      color: var(--cyan);
+      font-size: 11px;
+      text-decoration: none;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 11px;
+    }
+
+    .stat {
+      padding: 16px 9px;
+      text-align: center;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .stat-icon {
+      font-size: 24px;
+    }
+
+    .stat h2 {
+      font-size: 25px;
+      margin: 8px 0 4px;
+    }
+
+    .stat p {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* CHART */
+
+    .chart-box {
+      height: 190px;
+      position: relative;
+    }
+
+    /* BOTTOM */
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 17px;
+      margin-top: 18px;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--panel2);
+      padding: 12px;
+      border-radius: 9px;
+      margin-bottom: 9px;
+    }
+
+    .activity-icon {
+      width: 37px;
+      height: 37px;
+      background: rgba(0,217,255,.12);
+      color: var(--cyan);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .activity-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .activity-text h4 {
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .activity-text p {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .status {
+      color: var(--green);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    /* LEARNING */
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 10px;
+    }
+
+    .learn-card {
+      padding: 13px;
+      border-radius: 10px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+    }
+
+    .learn-card .learn-icon {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .learn-card h4 {
+      font-size: 12px;
+    }
+
+    .learn-card p {
+      color: var(--muted);
+      font-size: 10px;
+      margin: 8px 0;
+    }
+
+    .progress {
+      height: 6px;
+      background: #20374e;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg,var(--cyan),#8b5cf6);
+      border-radius: 10px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1200px) {
+      .features { grid-template-columns: repeat(2,1fr); }
+      .hero-visual { width: 260px; }
+    }
+
+    @media(max-width:900px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main {
+        margin-left: 0;
+        padding: 0 17px 30px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .middle-grid,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+    }
+
+    @media(max-width:560px) {
+      .topbar { height: 65px; }
+      .search { display: none; }
+      .profile span { display: none; }
+
+      .hero {
+        padding: 24px 20px;
+        min-height: 260px;
+      }
+
+      .hero h1 { font-size: 26px; }
+
+      .features {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+
+      .feature-card {
+        padding: 13px;
+        min-height: 135px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2,1fr);
+      }
+
+      .learning-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel { padding: 14px; }
+      .btn { padding: 11px 13px; font-size: 12px; }
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--cyan);
+      display: block;
+      flex-shrink: 0;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+  <div class="logo">
+    <span class="logo-icon">⬡</span>Nex<span>Trace</span>
+  </div>
+
+  <div class="menu-label">MAIN MENU</div>
+
+  <a href="/dashboard.html" class="nav-link active">
+    <span class="nav-icon">⌂</span> Dashboard
+  </a>
+
+  <a href="/workspace.html" class="nav-link">
+    <span class="nav-icon">⌘</span> Code Workspace
+  </a>
+
+  <a href="/memory.html" class="nav-link">
+    <span class="nav-icon">▱</span> Memory Visualization
+  </a>
+
+  <a href="/dsa-lab.html" class="nav-link">
+    <span class="nav-icon">⌘</span> DSA Lab
+  </a>
+
+  <div class="menu-label">MY WORK</div>
+
+  <a href="/projects.html" class="nav-link">
+    <span class="nav-icon">▣</span> My Projects
+  </a>
+
+  <a href="/snippets.html" class="nav-link">
+    <span class="nav-icon">▤</span> Saved Snippets
+  </a>
+
+  <a href="/activity.html" class="nav-link">
+    <span class="nav-icon">◷</span> Activity
+  </a>
+
+  <div class="menu-label">PREFERENCES</div>
+
+  <a href="/learn.html" class="nav-link">
+    <span class="nav-icon">▱</span> Learn
+  </a>
+
+  <a href="/settings.html" class="nav-link">
+    <span class="nav-icon">⚙</span> Settings
+  </a>
+
+  <div class="sidebar-bottom">
+    <div class="user-mini">
+      <img class="avatar" id="sideAvatar" src="" alt="Profile">
+      <div>
+        <div id="sideName" style="font-size:12px;font-weight:700">User</div>
+        <div style="font-size:10px;color:var(--muted)">Developer Account</div>
+      </div>
+    </div>
+  </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+  <header class="topbar">
+
+    <div style="display:flex;align-items:center;gap:15px">
+      <button class="menu-toggle" id="menuToggle">☰</button>
+      <div class="top-title">Dashboard</div>
+    </div>
+
+    <div class="top-actions">
+
+      <input type="search"
+             class="search"
+             id="searchBox"
+             placeholder="Search problems, topics, features...">
+
+      <button class="icon-btn" title="Notifications">♧</button>
+
+      <div class="profile">
+        <img class="avatar" id="topAvatar" src="" alt="Profile">
+        <span id="topName">User</span>
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Welcome Back, <span id="welcomeName">Developer!</span> 👋</h1>
+
+      <p>
+        Code · Visualize · Debug · Learn
+        <br><br>
+        NexTrace is your interactive programming platform.
+        Write code, visualize memory, debug step-by-step
+        and master DSA with interactive visualizations.
+      </p>
+
+      <div class="hero-buttons">
+        <button class="btn btn-primary"
+                onclick="navigate('/workspace.html')">
+          ▶ Start Coding
+        </button>
+
+        <button class="btn btn-outline"
+                onclick="navigate('/dsa-lab.html')">
+          ◈ Explore DSA
+        </button>
+      </div>
+
+    </div>
+
+    <div class="hero-visual">
+      <div class="orbit"></div>
+      <div class="holo">&lt;/&gt;</div>
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+
+  <h2 class="section-heading">Explore Your Workspace</h2>
+
+  <section class="features">
+
+    <div class="feature-card"
+         onclick="navigate('/workspace.html')">
+      <div class="feature-icon cyan">⌘</div>
+      <h3>Code Workspace</h3>
+      <p>Write, run and test code in multiple languages.</p>
+    </div>
+
+    <div class="feature-card"
+         onclick="navigate('/memory.html')">
+      <div class="feature-icon purple">▱</div>
+      <h3>Memory Visualization</h3>
+      <p>Explore Stack, Heap, Objects and memory changes.</p>
+    </div>
+
+    <div class="feature-card"
+         onclick="navigate('/debugger.html')">
+      <div class="feature-icon green">◉</div>
+      <h3>Step Debugger</h3>
+      <p>Debug your code step-by-step and inspect variables.</p>
+    </div>
+
+    <div class="feature-card"
+         onclick="navigate('/dsa-lab.html')">
+      <div class="feature-icon pink">⌘</div>
+      <h3>DSA Lab</h3>
+      <p>Solve DSA problems with 3D visualization.</p>
+    </div>
+
+  </section>
+
+  <!-- PROGRESS AND CHART -->
+
+  <div class="middle-grid">
+
+    <section class="panel">
+
+      <div class="panel-heading">
+        <h3>▥ Your Progress</h3>
+        <span style="color:var(--cyan);font-size:11px">
+                    Overview
+                </span>
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+          <div class="stat-icon cyan">⌘</div>
+          <h2 id="totalRuns">0</h2>
+          <p>Total Runs</p>
+        </div>
+
+        <div class="stat">
+          <div class="stat-icon green">✓</div>
+          <h2 id="solvedProblems">0</h2>
+          <p>Problems Solved</p>
+        </div>
+
+        <div class="stat">
+          <div class="stat-icon" style="color:#ffc94a">🏆</div>
+          <h2 id="topicsCompleted">0</h2>
+          <p>Topics Completed</p>
+        </div>
+
+        <div class="stat">
+          <div class="stat-icon" style="color:#ff718e">🔥</div>
+          <h2 id="dayStreak">0</h2>
+          <p>Days Streak</p>
+        </div>
+
+      </div>
+
+      <p style="font-size:10px;color:var(--muted);margin-top:13px">
+        Statistics will be connected to your activity backend.
+      </p>
+
+    </section>
+
+    <section class="panel">
+
+      <div class="panel-heading">
+        <h3>▥ Weekly Activity</h3>
+        <span style="color:var(--muted);font-size:11px">Last 7 days</span>
+      </div>
+
+      <div class="chart-box">
+        <canvas id="activityChart"></canvas>
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- RECENT ACTIVITY AND LEARNING -->
+
+  <div class="bottom-grid">
+
+    <section class="panel">
+
+      <div class="panel-heading">
+        <h3>▣ Recent Activity</h3>
+        <span style="color:var(--muted);font-size:11px">Coming soon</span>
+      </div>
+
+      <div class="activity-item">
+        <div class="activity-icon">⌘</div>
+        <div class="activity-text">
+          <h4>Code Workspace</h4>
+          <p>Your recent executions will appear here.</p>
+        </div>
+        <span class="status">Ready</span>
+      </div>
+
+      <div class="activity-item">
+        <div class="activity-icon">▱</div>
+        <div class="activity-text">
+          <h4>Memory Visualization</h4>
+          <p>Explore your program's memory trace.</p>
+        </div>
+        <span class="status">Ready</span>
+      </div>
+
+      <div class="activity-item">
+        <div class="activity-icon">⌘</div>
+        <div class="activity-text">
+          <h4>DSA Lab</h4>
+          <p>Continue solving algorithm problems.</p>
+        </div>
+        <span class="status">Ready</span>
+      </div>
+
+    </section>
+
+    <section class="panel">
+
+      <div class="panel-heading">
+        <h3>♧ Continue Learning</h3>
+        <span style="color:var(--muted);font-size:11px">Topics</span>
+      </div>
+
+      <div class="learning-grid">
+
+        <div class="learn-card">
+          <div class="learn-icon cyan">▦</div>
+          <h4>Arrays</h4>
+          <p>Data Structures</p>
+          <div class="progress"><span style="width:0%"></span></div>
+          <p>Start Learning</p>
+        </div>
+
+        <div class="learn-card">
+          <div class="learn-icon purple">↕</div>
+          <h4>Sorting</h4>
+          <p>Algorithms</p>
+          <div class="progress"><span style="width:0%"></span></div>
+          <p>Start Learning</p>
+        </div>
+
+        <div class="learn-card">
+          <div class="learn-icon green">♧</div>
+          <h4>Binary Tree</h4>
+          <p>Data Structures</p>
+          <div class="progress"><span style="width:0%"></span></div>
+          <p>Start Learning</p>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</main>
+
+<script>
+
+  // ================= NAVIGATION =================
+
+  function navigate(path) {
+    window.location.href = path;
+  }
+
+  // ================= MOBILE SIDEBAR =================
+
+  const sidebar = document.getElementById("sidebar");
+
+  document.getElementById("menuToggle").addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+  });
+
+  // ================= USER INFORMATION =================
+
+  // Existing backend session is used.
+  // No name is hardcoded as an authenticated user.
+
+  async function loadUser() {
+
+    try {
+
+      const response = await fetch("/api/auth/session", {
+        method: "GET",
+        headers: {
+          "Accept": "application/json"
+        },
+        credentials: "same-origin"
+      });
+
+      if (!response.ok) {
+        window.location.href = "/login.html";
+        return;
+      }
+
+      const user = await response.json();
+
+      // if (!user || user.authenticated !== true) {
+      //   window.location.href = "/login.html";
+      //   return;
+      // }
+      if (!user || user.success !== true) {
+        window.location.href = "/login.html";
+        return;
+      }
+
+      if (user.role === "ADMIN") {
+        window.location.href = "/admin/dashboard.html";
+        return;
+      }
+
+      const name = user.fullName || "Developer";
+      const initial = name.charAt(0).toUpperCase();
+
+      document.getElementById("welcomeName").textContent = name;
+      document.getElementById("sideName").textContent = name;
+      document.getElementById("topName").textContent = name;
+
+      // Load actual profile photo from backend
+      try {
+        const profileResponse = await fetch("/api/profile/me", {
+          method: "GET",
+          credentials: "same-origin",
+          headers: {
+            "Accept": "application/json"
+          }
+        });
+
+        if (profileResponse.ok) {
+          const profile = await profileResponse.json();
+
+          if (profile.profileImage) {
+            document.getElementById("sideAvatar").src =
+                    profile.profileImage;
+
+            document.getElementById("topAvatar").src =
+                    profile.profileImage;
+          }
+        }
+      } catch (error) {
+        console.error("Profile photo loading failed:", error);
+      }
+
+    } catch (error) {
+
+      console.error("Session verification failed:", error);
+
+      window.location.href = "/login.html";
+    }
+  }
+
+  // ================= SEARCH =================
+
+  document.getElementById("searchBox").addEventListener("keydown", function(e) {
+
+    if (e.key === "Enter") {
+
+      const query = this.value.trim().toLowerCase();
+
+      if (query.includes("memory")) navigate("/memory.html");
+      else if (query.includes("dsa")) navigate("/dsa-lab.html");
+      else if (query.includes("debug")) navigate("/debugger.html");
+      else if (query.includes("code")) navigate("/workspace.html");
+      else alert("No matching feature found.");
+    }
+
+  });
+
+  // ================= ACTIVITY CHART =================
+
+  // Demo chart only. Replace with real backend data later.
+
+  if (typeof Chart !== "undefined") {
+
+    new Chart(document.getElementById("activityChart"), {
+
+      type: "bar",
+
+      data: {
+        labels: ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+
+        datasets: [{
+          label: "Code Runs",
+          data: [0,0,0,0,0,0,0],
+          backgroundColor: [
+            "#00d9ff",
+            "#a855f7",
+            "#00d9ff",
+            "#a855f7",
+            "#00d9ff",
+            "#a855f7",
+            "#00d9ff"
+          ],
+          borderRadius: 6,
+          barThickness: 20
+        }]
+      },
+
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+          legend: { display: false }
+        },
+
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: "#89a9c3" }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: "#173957" },
+            ticks: {
+              color: "#89a9c3",
+              precision: 0
+            }
+          }
+        }
+      }
+
+    });
+
+  }
+
+  loadUser();
+
+</script>
+
+</body>
+</html>

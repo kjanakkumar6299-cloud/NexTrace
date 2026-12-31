@@ -1,0 +1,60 @@
+.global-user-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.global-profile-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    border: 1px solid #203b55;
+    border-radius: 30px;
+    background: #0b192a;
+    color: white;
+    cursor: pointer;
+}
+
+#globalProfileImage,
+#globalProfileInitial {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+}
+
+#globalProfileImage {
+    display: none;
+    object-fit: cover;
+}
+
+#globalProfileInitial {
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #7045ff, #00c9e8);
+    font-weight: bold;
+}
+
+.global-profile-menu {
+    display: none;
+    position: absolute;
+    top: 50px;
+    right: 0;
+    width: 180px;
+    padding: 10px;
+    background: #0c192b;
+    border: 1px solid #24425f;
+    border-radius: 10px;
+    z-index: 9999;
+}
+
+.global-profile-menu.open {
+    display: block;
+}
+
+.global-profile-menu a {
+    display: block;
+    padding: 10px;
+    color: white;
+    text-decoration: none;
+}

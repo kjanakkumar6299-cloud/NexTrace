@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b20">
+    <title>MemoryVerse 2 | Quiz History</title>
+
+    <link rel="stylesheet" href="/quiz/css/history.css">
+</head>
+
+<body>
+<div class="background-grid"></div>
+<div class="ambient ambient-purple"></div>
+<div class="ambient ambient-blue"></div>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <a class="brand" href="/index.html">
+        <div class="brand-logo">
+            <span></span>
+            <span></span>
+        </div>
+        <span class="brand-name">Nex<span>Trace</span></span>
+    </a>
+
+    <div class="nav-divider"></div>
+
+    <div class="nav-page">
+        <span class="nav-page-icon">♧</span>
+        Quiz History
+    </div>
+
+    <nav class="nav-links">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/quiz/quiz.html">Quiz</a>
+        <a class="active" href="/quiz/history.html">History</a>
+        <a href="/profile.html">♙ Profile</a>
+    </nav>
+
+    <a class="back-btn" href="/quiz/quiz.html">
+        <span>←</span> Back to Quiz
+    </a>
+</header>
+
+<main class="page-container">
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-art books-art" aria-hidden="true">
+            <div class="book-orbit"></div>
+            <div class="books">
+                <div class="book book-1"></div>
+                <div class="book book-2"></div>
+                <div class="book book-3"></div>
+                <div class="graduation-cap">◆</div>
+                <div class="cap-tassel"></div>
+            </div>
+            <span class="hero-star star-1">✦</span>
+            <span class="hero-star star-2">✧</span>
+        </div>
+
+        <div class="hero-center">
+            <div class="hero-badge">
+                <span>▥</span> YOUR LEARNING JOURNEY
+            </div>
+
+            <h1>Quiz <span>History</span></h1>
+
+            <p>
+                Track your performance, review your attempts,
+                and keep improving every day.
+            </p>
+        </div>
+
+        <div class="hero-art laptop-art" aria-hidden="true">
+            <div class="laptop-orbit"></div>
+            <div class="laptop">
+                <div class="laptop-screen">
+                    <div class="laptop-arrow">↗</div>
+                    <div class="laptop-bars">
+                        <i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                </div>
+                <div class="laptop-base"></div>
+            </div>
+            <span class="hero-star star-3">✦</span>
+        </div>
+    </section>
+
+    <!-- STAT CARDS -->
+    <section class="stats-grid">
+        <article class="stat-card blue-card">
+            <div class="stat-icon">▱</div>
+            <div class="stat-info">
+                <p>Total Attempts</p>
+                <div class="stat-number-row">
+                    <strong id="totalAttempts">0</strong>
+                    <span class="stat-change" id="attemptChange">↗ 0</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="stat-card gold-card">
+            <div class="stat-icon">♜</div>
+            <div class="stat-info">
+                <p>Best Score</p>
+                <div class="stat-number-row">
+                    <strong id="bestScore">0%</strong>
+                    <span class="trophy">♛</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="stat-card purple-card">
+            <div class="stat-icon">◎</div>
+            <div class="stat-info">
+                <p>Average Score</p>
+                <div class="stat-number-row">
+                    <strong id="averageScore">0%</strong>
+                    <span class="stat-change" id="averageChange">↗ 0%</span>
+                </div>
+            </div>
+        </article>
+
+        <article class="stat-card green-card">
+            <div class="stat-icon">ϟ</div>
+            <div class="stat-info">
+                <p>Questions Solved</p>
+                <div class="stat-number-row">
+                    <strong id="questionsSolved">0</strong>
+                    <span class="stat-change" id="questionsChange">↗ 0</span>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- PERFORMANCE -->
+    <section class="performance-grid">
+
+        <article class="panel performance-panel">
+            <div class="panel-heading">
+                <div>
+                    <h2><span class="heading-icon">▥</span> Performance Overview</h2>
+                    <p>Your quiz score progress over time</p>
+                </div>
+
+                <label class="chart-filter">
+                    <span>▦</span>
+                    <select id="chartRange">
+                        <option value="12">Last 12 Attempts</option>
+                        <option value="6">Last 6 Attempts</option>
+                        <option value="3">Last 3 Attempts</option>
+                        <option value="all">All Attempts</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="chart-wrap">
+                <div class="chart-y-labels">
+                    <span>100%</span>
+                    <span>80%</span>
+                    <span>60%</span>
+                    <span>40%</span>
+                    <span>20%</span>
+                    <span>0%</span>
+                </div>
+
+                <div class="chart-main">
+                    <div class="chart-grid-lines">
+                        <span></span><span></span><span></span>
+                        <span></span><span></span><span></span>
+                    </div>
+
+                    <svg id="performanceChart"
+                         viewBox="0 0 700 170"
+                         preserveAspectRatio="none"
+                         role="img"
+                         aria-label="Quiz performance graph">
+
+                        <defs>
+                            <linearGradient id="chartFill"
+                                            x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#b84dff"
+                                      stop-opacity=".45"/>
+                                <stop offset="100%" stop-color="#7b3cff"
+                                      stop-opacity=".02"/>
+                            </linearGradient>
+
+                            <linearGradient id="chartStroke"
+                                            x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0%" stop-color="#a64dff"/>
+                                <stop offset="50%" stop-color="#e06aff"/>
+                                <stop offset="100%" stop-color="#9e5cff"/>
+                            </linearGradient>
+                        </defs>
+
+                        <path id="chartArea"></path>
+                        <path id="chartLine"></path>
+                        <g id="chartPoints"></g>
+                    </svg>
+
+                    <div class="chart-x-labels" id="chartLabels"></div>
+                </div>
+            </div>
+        </article>
+
+        <!-- OVERALL PERFORMANCE -->
+        <article class="panel overall-panel">
+            <div class="score-ring" id="scoreRing">
+                <div class="ring-inner">
+                    <strong id="ringScore">0%</strong>
+                    <span>Overall<br>Performance</span>
+                </div>
+            </div>
+
+            <div class="score-details">
+                <div class="detail-row correct-row">
+                    <span class="detail-icon">✓</span>
+                    <strong id="correctAnswers">0</strong>
+                    <span>Correct Answers</span>
+                </div>
+
+                <div class="detail-row wrong-row">
+                    <span class="detail-icon">×</span>
+                    <strong id="wrongAnswers">0</strong>
+                    <span>Wrong Answers</span>
+                </div>
+
+                <div class="detail-row total-row">
+                    <span class="detail-icon">▱</span>
+                    <strong id="totalQuestions">0</strong>
+                    <span>Total Questions</span>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <!-- RECENT ATTEMPTS -->
+    <section class="panel attempts-panel">
+        <div class="attempts-heading">
+            <div class="attempts-title">
+                <span class="attempts-icon">▤</span>
+                <div>
+                    <h2>Recent Attempts</h2>
+                    <p>Your latest quiz sessions</p>
+                </div>
+            </div>
+
+            <div class="attempt-tools">
+                <label class="search-box">
+                    <span>⌕</span>
+                    <input id="historySearch"
+                           type="search"
+                           placeholder="Search by topic...">
+                </label>
+
+                <label class="filter-box">
+                    <span>▽</span>
+                    <select id="difficultyFilter">
+                        <option value="all">All Difficulty</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </label>
+
+                <button class="clear-btn" id="clearHistory">
+                    ♜ Clear History
+                </button>
+            </div>
+        </div>
+
+        <div class="history-list" id="historyList"></div>
+
+        <div class="history-empty" id="historyEmpty" hidden>
+            <div class="empty-icon">▤</div>
+            <h3>No quiz history yet</h3>
+            <p>Complete your first quiz to see your performance here.</p>
+            <a class="start-btn" href="/quiz/quiz.html">Start a Quiz →</a>
+        </div>
+
+        <div class="no-results" id="noResults" hidden>
+            No quiz attempts match your search.
+        </div>
+    </section>
+
+    <div class="bottom-action">
+        <a href="/quiz/quiz.html" class="primary-btn">
+            <span>＋</span> Start a New Quiz
+        </a>
+    </div>
+
+    <footer class="footer">
+        <span>© 2026 MemoryVerse 2. Keep learning, keep growing.</span>
+        <span>Made for your learning journey ✦</span>
+    </footer>
+</main>
+
+<script src="/quiz/js/history.js"></script>
+</body>
+</html>

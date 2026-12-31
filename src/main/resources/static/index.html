@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b18">
+
+    <title>NexTrace — Enter the Code Universe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/home.css">
+</head>
+
+<body>
+
+<!-- Animated background -->
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+<div class="grid-background"></div>
+<canvas id="cosmos"></canvas>
+
+<!-- NAVBAR -->
+<!-- 3D RESPONSIVE NAVBAR -->
+<header class="topbar" id="topbar">
+
+    <!-- BRAND -->
+    <a href="/index.html" class="brand">
+        <span class="brand-symbol">
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+
+        <span class="brand-name">
+            Nex<span class="brand-accent">Trace</span>
+            <small>CODE INTELLIGENCE</small>
+        </span>
+    </a>
+
+    <!-- MOBILE MENU BUTTON -->
+    <button
+            class="menu-toggle"
+            id="menuToggle"
+            type="button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="nav">
+
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- NAVIGATION -->
+    <nav class="nav" id="nav">
+
+        <a href="/index.html" class="nav-link active">
+            <span class="nav-icon">⌂</span>
+            <span>Home</span>
+        </a>
+
+        <a href="/dashboard.html" class="nav-link">
+            <span class="nav-icon">▦</span>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="/mamory.html" class="nav-link">
+            <span class="nav-icon">⌘</span>
+            <span>Memory Visualization</span>
+        </a>
+
+        <a href="algoverse/index.html" class="nav-link">
+            <span class="nav-icon">⌁</span>
+            <span>Lab</span>
+        </a>
+
+        <a href="/nextrace-algox/problem.html" class="nav-link">
+            <span class="nav-icon">◇</span>
+            <span>DSA</span>
+        </a>
+        <a href="/nextrace-algox/code-editor.html" class="nav-link">
+            <span class="nav-icon">◇</span>
+            <span>Code_Editer</span>
+        </a>
+
+
+        <a href="quiz/quiz.html" class="nav-link">
+            <span class="nav-icon">✳</span>
+            <span>Practice</span>
+        </a>
+
+        <!-- PROFILE -->
+        <a href="/profile.html" class="nav-action profile-btn">
+            <span class="action-icon">♙</span>
+            <span>Profile</span>
+        </a>
+
+        <!-- LOGOUT -->
+        <a href="/landing.html" class="nav-action logout-btn">
+            <span class="action-icon">↪</span>
+            <span>Logout</span>
+        </a>
+
+    </nav>
+
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+    <section class="hero section-wrap" id="home">
+
+        <div class="hero-copy">
+
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                WELCOME TO YOUR CODING UNIVERSE
+            </div>
+
+            <h1>
+                Enter the world<br>
+                of <span class="gradient-text">Code Intelligence.</span>
+            </h1>
+
+            <p class="hero-description">
+                Don't just write code. Experience it.
+
+                Explore interactive debugging, understand program
+                execution and discover how memory works through
+                immersive visualizations.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="/workspace.html"
+                   class="button button-primary button-large">
+                    Launch Workspace <span>↗</span>
+                </a>
+
+                <a href="#features"
+                   class="button button-ghost button-large">
+                    Explore the Universe <span>↓</span>
+                </a>
+
+            </div>
+
+            <div class="hero-proof">
+                <div class="proof-avatars">
+                    <span>N</span>
+                    <span>X</span>
+                    <span>+</span>
+                </div>
+
+                <div>
+                    <strong>Learn by seeing the logic</strong>
+                    <p>Write · Run · Debug · Visualize</p>
+                </div>
+            </div>
+
+            <div class="hero-metrics">
+
+                <div>
+                    <strong>3D</strong>
+                    <small>Visual learning</small>
+                </div>
+
+                <div>
+                    <strong>05<span>+</span></strong>
+                    <small>Developer tools</small>
+                </div>
+
+                <div>
+                    <strong>∞</strong>
+                    <small>Ideas to explore</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FUTURISTIC 3D CODE SCENE -->
+        <div class="hero-visual" id="heroStage">
+
+            <div class="hero-glow"></div>
+
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit orbit-three"></div>
+
+            <div class="orbit-node node-one"></div>
+            <div class="orbit-node node-two"></div>
+            <div class="orbit-node node-three"></div>
+
+
+            <!-- Floating status -->
+            <div class="floating-label label-top">
+                <span class="mini-status"></span>
+                SYSTEM ONLINE
+            </div>
+
+
+            <!-- Code editor -->
+            <div class="code-panel glass-panel">
+
+                <div class="panel-heading">
+
+                    <div class="window-controls">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </div>
+
+                    <span>main.java</span>
+
+                    <span class="language-pill">JAVA</span>
+
+                </div>
+
+                <div class="code-content">
+
+                    <div>
+                        <span class="line-no">01</span>
+                        <span class="code-purple">public class</span>
+                        <span class="code-cyan">Main</span> {
+                    </div>
+
+                    <div>
+                        <span class="line-no">02</span>
+                        &nbsp;&nbsp;<span class="code-purple">public static void</span> main() {
+                    </div>
+
+                    <div class="active-code">
+                        <span class="line-no">03</span>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-purple">int</span>
+                        score = <span class="code-orange">100</span>;
+                    </div>
+
+                    <div>
+                        <span class="line-no">04</span>
+                        &nbsp;&nbsp;&nbsp;&nbsp;System.out.println(score);
+                    </div>
+
+                    <div>
+                        <span class="line-no">05</span>
+                        &nbsp;&nbsp;}
+                    </div>
+
+                    <div>
+                        <span class="line-no">06</span>
+                        }
+                    </div>
+
+                </div>
+
+                <div class="panel-bottom">
+                    <span><i class="live-dot"></i> Ready to execute</span>
+                    <span>Java · Line 03</span>
+                </div>
+
+            </div>
+
+
+            <!-- Floating Stack -->
+            <div class="memory-card stack-card glass-panel">
+
+                <div class="mini-card-title">
+                    <span>▦</span> STACK MEMORY
+                </div>
+
+                <div class="stack-item">
+                    <span>main()</span>
+                    <b>Frame 01</b>
+                </div>
+
+                <div class="stack-item selected-stack">
+                    <span>score</span>
+                    <b id="stackValue">100</b>
+                </div>
+
+                <div class="stack-item">
+                    <span>Type</span>
+                    <b>int</b>
+                </div>
+
+            </div>
+
+
+            <!-- Floating Heap / Memory -->
+            <div class="memory-card heap-card glass-panel">
+
+                <div class="mini-card-title">
+                    <span>◇</span> MEMORY MAP
+                </div>
+
+                <div class="memory-orb">
+                    <span>100</span>
+                </div>
+
+                <div class="memory-address">
+                    VARIABLE VALUE
+                </div>
+
+                <div class="memory-status">
+                    <i></i> Memory visual demo
+                </div>
+
+            </div>
+
+
+            <div class="floating-label label-bottom">
+                <span>✦</span>
+                Every line tells a story
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROGRAMMING LANGUAGES -->
+    <section class="tech-strip section-wrap">
+
+        <p class="strip-label">YOUR TOOLS. YOUR POSSIBILITIES.</p>
+
+        <div class="tech-list">
+
+            <span><b class="tech-java">J</b> Java</span>
+            <span><b class="tech-python">Py</b> Python</span>
+            <span><b class="tech-c">C</b> C / C++</span>
+            <span><b class="tech-js">JS</b> JavaScript</span>
+            <span><b class="tech-sql">▤</b> SQL</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+    <section class="features-section section-wrap" id="features">
+
+        <div class="section-heading">
+
+            <div class="eyebrow">
+                <span class="status-dot"></span>
+                EXPLORE NEXTRACE
+            </div>
+
+            <h2>
+                See what happens<br>
+                <span class="gradient-text">behind the code.</span>
+            </h2>
+
+            <p>
+                Discover a new way to learn programming.
+                Explore every tool, understand every step.
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <!-- Workspace -->
+            <a href="/workspace.html"
+               class="feature-card feature-cyan">
+
+                <div class="feature-icon">&lt;/&gt;</div>
+                <div class="feature-number">01 / CREATE</div>
+
+                <h3>Code Workspace</h3>
+
+                <p>
+                    Write programs and explore your code
+                    in an interactive workspace.
+                </p>
+
+                <span class="feature-link">
+                        Open Workspace <b>↗</b>
+                    </span>
+
+                <div class="feature-visual code-visual">
+                    { }
+                </div>
+
+            </a>
+
+
+            <!-- Debugger -->
+            <a href="/debugger.html"
+               class="feature-card feature-purple">
+
+                <div class="feature-icon">⌁</div>
+                <div class="feature-number">02 / INVESTIGATE</div>
+
+                <h3>Step Debugger</h3>
+
+                <p>
+                    Follow program execution and inspect
+                    variables step by step.
+                </p>
+
+                <span class="feature-link">
+                        Explore Debugger <b>↗</b>
+                    </span>
+
+                <div class="feature-visual debug-visual">
+                    <i></i><i></i><i></i><i></i>
+                </div>
+
+            </a>
+
+
+            <!-- Memory -->
+            <a href="/memory-visualization.html"
+               class="feature-card feature-blue">
+
+                <div class="feature-icon">◇</div>
+                <div class="feature-number">03 / VISUALIZE</div>
+
+                <h3>Memory Visualization</h3>
+
+                <p>
+                    Explore stack, heap, variables
+                    and references visually.
+                </p>
+
+                <span class="feature-link">
+                        Explore Memory <b>↗</b>
+                    </span>
+
+                <div class="feature-visual memory-visual">
+                    <span></span><span></span><span></span>
+                </div>
+
+            </a>
+
+
+            <!-- Practice -->
+            <a href="/practice.html"
+               class="feature-card feature-orange">
+
+                <div class="feature-icon">✳</div>
+                <div class="feature-number">04 / PRACTICE</div>
+
+                <h3>Practice & Learn</h3>
+
+                <p>
+                    Strengthen your programming skills
+                    with practical exercises.
+                </p>
+
+                <span class="feature-link">
+                        Start Practicing <b>↗</b>
+                    </span>
+
+                <div class="feature-visual practice-visual">
+                    01 10 11
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- FINAL CALL TO ACTION -->
+    <section class="final-cta section-wrap">
+
+        <div class="cta-orb"></div>
+
+        <div class="eyebrow">
+            <span class="status-dot"></span>
+            YOUR NEXT CHAPTER STARTS HERE
+        </div>
+
+        <h2>
+            Think beyond code.<br>
+            <span class="gradient-text">Explore NexTrace.</span>
+        </h2>
+
+        <p>
+            Build your skills, explore program behavior
+            and turn complex concepts into clear visuals.
+        </p>
+
+        <a href="/workspace.html"
+           class="button button-primary button-large">
+            Enter Workspace <span>↗</span>
+        </a>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="footer section-wrap">
+
+    <a href="/index.html" class="brand">
+            <span class="brand-symbol">
+                <span></span><span></span><span></span>
+            </span>
+
+        <span class="brand-name">
+                Nex<span class="brand-accent">Trace</span>
+                <small>CODE INTELLIGENCE</small>
+            </span>
+    </a>
+
+    <p>Understand the flow. Visualize the logic.</p>
+
+    <span class="footer-copy">
+            © <span id="currentYear"></span> NexTrace
+        </span>
+
+</footer>
+
+
+<!-- Homepage JavaScript -->
+<script src="js/home.js" defer></script>
+
+</body>
+</html>
