@@ -4,12 +4,15 @@ package com.memoryverse.auth;
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.RestClient;
 
 @Service
 public class AuthService {
@@ -18,12 +21,21 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final SecureRandom secureRandom = new SecureRandom();
 
+    private final RestClient restClient = RestClient.create();
+
     @Value("${app.otp.local-mode:true}")
     private boolean localOtpMode;
+
+    @Value("${MSG91_AUTHKEY:}")
+    private String msg91AuthKey;
+
+    @Value("${MSG91_WIDGET_ID:}")
+    private String msg91WidgetId;
 
     public AuthService(
             UserRepository userRepository,
             PasswordEncoder passwordEncoder) {
+
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
@@ -91,10 +103,6 @@ public class AuthService {
 
     // ================= LOGIN =================
 
-    /*
-     * Failed-attempt changes must be committed
-     * even when login is rejected.
-     */
     @Transactional(noRollbackFor = IllegalArgumentException.class)
     public LoginResult login(LoginRequest request) {
 
@@ -119,16 +127,13 @@ public class AuthService {
 
         LocalDateTime now = LocalDateTime.now();
 
-        // Account already locked?
         if (user.getLockUntil() != null
                 && user.getLockUntil().isAfter(now)) {
-
             throw new IllegalArgumentException(
                     "Account locked. Please try again after "
                             + user.getLockUntil() + ".");
         }
 
-        // Two-hour lock expired: reset old counter.
         if (user.getLockUntil() != null
                 && !user.getLockUntil().isAfter(now)) {
 
@@ -136,12 +141,10 @@ public class AuthService {
             user.setFailedAttempts(0);
         }
 
-        // Incorrect password.
         if (!passwordEncoder.matches(
                 rawPassword, user.getPassword())) {
 
             int attempts = user.getFailedAttempts() + 1;
-
             user.setFailedAttempts(attempts);
 
             if (attempts >= 5) {
@@ -161,23 +164,18 @@ public class AuthService {
                             + (5 - attempts));
         }
 
-        // Check whether account is blocked.
         if (user.isBlocked()) {
             throw new IllegalArgumentException(
                     "Your account has been blocked. "
                             + "Please contact the administrator.");
         }
 
-        // Correct password: clear failed attempts.
         user.setFailedAttempts(0);
         user.setLockUntil(null);
-
-        // Update last login date and time.
         user.setLastLogin(LocalDateTime.now());
 
         userRepository.saveAndFlush(user);
 
-        // Return login result with user role.
         return new LoginResult(
                 true,
                 "Login successful.",
@@ -202,7 +200,6 @@ public class AuthService {
 
         String phone = request.phoneNumber().trim();
 
-        // Only a registered phone number is accepted.
         UserAccount user = userRepository
                 .findByPhoneNumber(phone)
                 .orElseThrow(() -> new IllegalArgumentException(
@@ -211,7 +208,6 @@ public class AuthService {
 
         LocalDateTime now = LocalDateTime.now();
 
-        // OTP resend cooldown.
         if (user.getResetOtpSentAt() != null
                 && user.getResetOtpSentAt()
                 .plusSeconds(60).isAfter(now)) {
@@ -220,30 +216,64 @@ public class AuthService {
                     "Please wait 60 seconds before requesting another OTP.");
         }
 
-        String otp = String.format(
-                "%06d",
-                secureRandom.nextInt(1_000_000)
-        );
-
-        user.setResetOtpHash(passwordEncoder.encode(otp));
-        user.setResetOtpExpiry(now.plusMinutes(10));
         user.setResetOtpSentAt(now);
         user.setResetOtpAttempts(0);
 
-        userRepository.saveAndFlush(user);
+        if (localOtpMode) {
 
-        // Local testing only. This does not send an SMS.
-        if (!localOtpMode) {
-            throw new IllegalStateException(
-                    "OTP delivery is not configured. "
-                            + "Configure an SMS provider.");
+            String otp = String.format(
+                    "%06d",
+                    secureRandom.nextInt(1_000_000));
+
+            user.setResetOtpHash(passwordEncoder.encode(otp));
+            user.setResetOtpExpiry(now.plusMinutes(10));
+            user.setMsg91ReqId(null);
+
+            userRepository.saveAndFlush(user);
+
+            System.out.println(
+                    "[MemoryVerse LOCAL TEST OTP] " + otp);
+
+            return "Test OTP generated. Check the IntelliJ console.";
         }
 
-        System.out.println(
-                "[MemoryVerse LOCAL TEST OTP] " + otp
-        );
+        checkMsg91Configuration();
 
-        return "Test OTP generated. Check the IntelliJ console.";
+        String identifier = "91" + phone;
+
+        Map response = restClient.post()
+                .uri("https://api.msg91.com/api/v5/widget/sendOtp")
+                .contentType(MediaType.APPLICATION_JSON)
+                .header("authkey", msg91AuthKey)
+                .body(Map.of(
+                        "widgetId", msg91WidgetId,
+                        "identifier", identifier
+                ))
+                .retrieve()
+                .body(Map.class);
+
+        if (response == null
+                || !"success".equalsIgnoreCase(
+                String.valueOf(response.get("type")))) {
+
+            throw new IllegalStateException(
+                    "MSG91 could not send OTP. Please try again.");
+        }
+
+        Object reqId = response.get("reqId");
+
+        if (reqId == null || String.valueOf(reqId).isBlank()) {
+            throw new IllegalStateException(
+                    "MSG91 did not return an OTP request ID.");
+        }
+
+        user.setMsg91ReqId(String.valueOf(reqId));
+        user.setResetOtpHash(null);
+        user.setResetOtpExpiry(now.plusMinutes(10));
+
+        userRepository.saveAndFlush(user);
+
+        return "OTP sent successfully to your registered mobile number.";
     }
 
     // ================= VERIFY OTP =================
@@ -270,30 +300,81 @@ public class AuthService {
 
         LocalDateTime now = LocalDateTime.now();
 
-        if (user.getResetOtpHash() == null
-                || user.getResetOtpExpiry() == null
+        if (user.getResetOtpExpiry() == null
                 || !user.getResetOtpExpiry().isAfter(now)) {
 
             throw new IllegalArgumentException(
                     "OTP is invalid or expired. Request a new OTP.");
         }
 
-        if (user.getResetOtpAttempts() >= 5) {
-            throw new IllegalArgumentException(
-                    "Too many OTP attempts. Request a new OTP.");
-        }
+        if (localOtpMode) {
 
-        if (!passwordEncoder.matches(
-                request.otp().trim(),
-                user.getResetOtpHash())) {
+            if (user.getResetOtpHash() == null) {
+                throw new IllegalArgumentException(
+                        "OTP is invalid or expired.");
+            }
 
-            user.setResetOtpAttempts(
-                    user.getResetOtpAttempts() + 1
-            );
+            if (user.getResetOtpAttempts() >= 5) {
+                throw new IllegalArgumentException(
+                        "Too many OTP attempts. Request a new OTP.");
+            }
 
-            userRepository.saveAndFlush(user);
+            if (!passwordEncoder.matches(
+                    request.otp().trim(),
+                    user.getResetOtpHash())) {
 
-            throw new IllegalArgumentException("Invalid OTP.");
+                user.setResetOtpAttempts(
+                        user.getResetOtpAttempts() + 1);
+
+                userRepository.saveAndFlush(user);
+
+                throw new IllegalArgumentException("Invalid OTP.");
+            }
+
+        } else {
+
+            checkMsg91Configuration();
+
+            if (user.getMsg91ReqId() == null
+                    || user.getMsg91ReqId().isBlank()) {
+                throw new IllegalArgumentException(
+                        "OTP request not found. Please request a new OTP.");
+            }
+
+            Map response = restClient.post()
+                    .uri("https://api.msg91.com/api/v5/widget/verifyOtp")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .header("authkey", msg91AuthKey)
+                    .body(Map.of(
+                            "widgetId", msg91WidgetId,
+                            "reqId", user.getMsg91ReqId(),
+                            "otp", request.otp().trim()
+                    ))
+                    .retrieve()
+                    .body(Map.class);
+
+            if (response == null
+                    || !"success".equalsIgnoreCase(
+                    String.valueOf(response.get("type")))) {
+                throw new IllegalArgumentException(
+                        "Invalid OTP. Please try again.");
+            }
+
+            String accessToken = String.valueOf(
+                    response.get("message"));
+
+            String verifiedMobile =
+                    verifyMsg91AccessToken(accessToken);
+
+            String expectedMobile = "91" + phone;
+            String actualMobile = verifiedMobile
+                    .replaceAll("[^0-9]", "");
+
+            if (!actualMobile.equals(expectedMobile)
+                    && !actualMobile.equals(phone)) {
+                throw new IllegalArgumentException(
+                        "Verified mobile number does not match.");
+            }
         }
 
         String token = UUID.randomUUID().toString();
@@ -301,14 +382,57 @@ public class AuthService {
         user.setResetTokenHash(passwordEncoder.encode(token));
         user.setResetTokenExpiry(now.plusMinutes(10));
 
-        // OTP becomes invalid after successful verification.
         user.setResetOtpHash(null);
         user.setResetOtpExpiry(null);
         user.setResetOtpAttempts(0);
+        user.setMsg91ReqId(null);
 
         userRepository.saveAndFlush(user);
 
         return token;
+    }
+
+    // ================= MSG91 ACCESS TOKEN =================
+
+    @Transactional
+    public String verifyMsg91AccessToken(String accessToken) {
+
+        if (accessToken == null || accessToken.isBlank()) {
+            throw new IllegalArgumentException(
+                    "MSG91 access token is required.");
+        }
+
+        checkMsg91Configuration();
+
+        Map response = restClient.post()
+                .uri("https://api.msg91.com/api/v5/widget/verifyAccessToken")
+                .contentType(MediaType.APPLICATION_JSON)
+                .header("authkey", msg91AuthKey)
+                .body(Map.of("access-token", accessToken))
+                .retrieve()
+                .body(Map.class);
+
+        if (response == null
+                || !"success".equalsIgnoreCase(
+                String.valueOf(response.get("type")))) {
+            throw new IllegalArgumentException(
+                    "MSG91 access token verification failed.");
+        }
+
+        return String.valueOf(response.get("message"));
+    }
+
+    // ================= MSG91 CONFIGURATION =================
+
+    private void checkMsg91Configuration() {
+
+        if (msg91AuthKey == null || msg91AuthKey.isBlank()
+                || msg91WidgetId == null || msg91WidgetId.isBlank()) {
+
+            throw new IllegalStateException(
+                    "MSG91 configuration is missing. "
+                            + "Check Render environment variables.");
+        }
     }
 
     // ================= RESET PASSWORD =================
@@ -346,7 +470,6 @@ public class AuthService {
             if (user.getResetTokenHash() == null
                     || user.getResetTokenExpiry() == null
                     || !user.getResetTokenExpiry().isAfter(now)) {
-
                 continue;
             }
 
@@ -355,13 +478,11 @@ public class AuthService {
                     user.getResetTokenHash())) {
 
                 user.setPassword(
-                        passwordEncoder.encode(newPassword)
-                );
+                        passwordEncoder.encode(newPassword));
 
                 user.setFailedAttempts(0);
                 user.setLockUntil(null);
 
-                // Reset token can only be used once.
                 user.setResetTokenHash(null);
                 user.setResetTokenExpiry(null);
 

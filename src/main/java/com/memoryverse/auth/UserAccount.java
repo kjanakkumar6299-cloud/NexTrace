@@ -74,6 +74,18 @@ public class UserAccount {
     @Column(name = "reset_otp_attempts")
     private int resetOtpAttempts = 0;
 
+    // MSG91 OTP Request ID
+    @Column(name = "msg91_req_id")
+    private String msg91ReqId;
+
+    public String getMsg91ReqId() {
+        return msg91ReqId;
+    }
+
+    public void setMsg91ReqId(String msg91ReqId) {
+        this.msg91ReqId = msg91ReqId;
+    }
+
     // ==================== RESET TOKEN ====================
 
     @Column(name = "reset_token_hash")
