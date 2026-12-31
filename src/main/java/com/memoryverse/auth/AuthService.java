@@ -29,6 +29,9 @@ public class AuthService {
     @Value("${MSG91_AUTHKEY:}")
     private String msg91AuthKey;
 
+    @Value("${MSG91_TOKEN_AUTH:}")
+    private String msg91TokenAuth;
+
     @Value("${MSG91_WIDGET_ID:}")
     private String msg91WidgetId;
 
@@ -241,7 +244,7 @@ public class AuthService {
             return "Test OTP generated. Check the IntelliJ console.";
         }
 
-        checkMsg91Configuration();
+        checkMsg91SendConfiguration();
 
         String identifier = "91" + phone;
 
@@ -250,10 +253,10 @@ public class AuthService {
             Map response = restClient.post()
                     .uri("https://api.msg91.com/api/v5/widget/sendOtp")
                     .contentType(MediaType.APPLICATION_JSON)
-                    .header("authkey", msg91AuthKey)
                     .body(Map.of(
                             "widgetId", msg91WidgetId,
-                            "identifier", identifier
+                            "identifier", identifier,
+                            "tokenAuth", msg91TokenAuth
                     ))
                     .retrieve()
                     .body(Map.class);
@@ -484,14 +487,25 @@ public class AuthService {
 
     // ================= MSG91 CONFIGURATION =================
 
+    private void checkMsg91SendConfiguration() {
+
+        if (msg91TokenAuth == null || msg91TokenAuth.isBlank()
+                || msg91WidgetId == null || msg91WidgetId.isBlank()) {
+
+            throw new IllegalStateException(
+                    "MSG91 send OTP configuration is missing. "
+                            + "Check MSG91_TOKEN_AUTH and MSG91_WIDGET_ID.");
+        }
+    }
+
     private void checkMsg91Configuration() {
 
         if (msg91AuthKey == null || msg91AuthKey.isBlank()
                 || msg91WidgetId == null || msg91WidgetId.isBlank()) {
 
             throw new IllegalStateException(
-                    "MSG91 configuration is missing. "
-                            + "Check Render environment variables.");
+                    "MSG91 verification configuration is missing. "
+                            + "Check MSG91_AUTHKEY and MSG91_WIDGET_ID.");
         }
     }
 
