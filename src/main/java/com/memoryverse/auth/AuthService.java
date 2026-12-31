@@ -13,6 +13,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientResponseException;
 
 @Service
 public class AuthService {
@@ -20,7 +21,6 @@ public class AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final SecureRandom secureRandom = new SecureRandom();
-
     private final RestClient restClient = RestClient.create();
 
     @Value("${app.otp.local-mode:true}")
@@ -200,6 +200,11 @@ public class AuthService {
 
         String phone = request.phoneNumber().trim();
 
+        if (!phone.matches("\\d{10}")) {
+            throw new IllegalArgumentException(
+                    "Please enter a valid 10-digit mobile number.");
+        }
+
         UserAccount user = userRepository
                 .findByPhoneNumber(phone)
                 .orElseThrow(() -> new IllegalArgumentException(
@@ -216,9 +221,6 @@ public class AuthService {
                     "Please wait 60 seconds before requesting another OTP.");
         }
 
-        user.setResetOtpSentAt(now);
-        user.setResetOtpAttempts(0);
-
         if (localOtpMode) {
 
             String otp = String.format(
@@ -227,12 +229,14 @@ public class AuthService {
 
             user.setResetOtpHash(passwordEncoder.encode(otp));
             user.setResetOtpExpiry(now.plusMinutes(10));
+            user.setResetOtpSentAt(now);
+            user.setResetOtpAttempts(0);
             user.setMsg91ReqId(null);
 
             userRepository.saveAndFlush(user);
 
             System.out.println(
-                    "[MemoryVerse LOCAL TEST OTP] " + otp);
+                    "[LOCAL TEST OTP] " + otp);
 
             return "Test OTP generated. Check the IntelliJ console.";
         }
@@ -241,39 +245,64 @@ public class AuthService {
 
         String identifier = "91" + phone;
 
-        Map response = restClient.post()
-                .uri("https://api.msg91.com/api/v5/widget/sendOtp")
-                .contentType(MediaType.APPLICATION_JSON)
-                .header("authkey", msg91AuthKey)
-                .body(Map.of(
-                        "widgetId", msg91WidgetId,
-                        "identifier", identifier
-                ))
-                .retrieve()
-                .body(Map.class);
+        try {
 
-        if (response == null
-                || !"success".equalsIgnoreCase(
-                String.valueOf(response.get("type")))) {
+            Map response = restClient.post()
+                    .uri("https://api.msg91.com/api/v5/widget/sendOtp")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .header("authkey", msg91AuthKey)
+                    .body(Map.of(
+                            "widgetId", msg91WidgetId,
+                            "identifier", identifier
+                    ))
+                    .retrieve()
+                    .body(Map.class);
+
+            if (response == null
+                    || !"success".equalsIgnoreCase(
+                    String.valueOf(response.get("type")))) {
+
+                throw new IllegalStateException(
+                        "MSG91 could not send OTP. Please check widget settings.");
+            }
+
+            Object reqId = response.get("message");
+
+            if (reqId == null || String.valueOf(reqId).isBlank()) {
+                throw new IllegalStateException(
+                        "MSG91 did not return an OTP request ID.");
+            }
+
+            user.setMsg91ReqId(String.valueOf(reqId));
+            user.setResetOtpHash(null);
+            user.setResetOtpExpiry(now.plusMinutes(10));
+            user.setResetOtpSentAt(now);
+            user.setResetOtpAttempts(0);
+
+            userRepository.saveAndFlush(user);
+
+            return "OTP sent successfully to your registered mobile number.";
+
+        } catch (RestClientResponseException ex) {
+
+            System.err.println(
+                    "MSG91 HTTP Status: " + ex.getStatusCode());
+
+            // Do not print auth keys or access tokens in logs.
+            System.err.println(
+                    "MSG91 response: " + ex.getResponseBodyAsString());
 
             throw new IllegalStateException(
-                    "MSG91 could not send OTP. Please try again.");
-        }
+                    "MSG91 OTP service failed. Please try again.");
 
-        Object reqId = response.get("reqId");
+        } catch (Exception ex) {
 
-        if (reqId == null || String.valueOf(reqId).isBlank()) {
+            System.err.println(
+                    "MSG91 Error: " + ex.getMessage());
+
             throw new IllegalStateException(
-                    "MSG91 did not return an OTP request ID.");
+                    "Unable to send OTP. Please try again.");
         }
-
-        user.setMsg91ReqId(String.valueOf(reqId));
-        user.setResetOtpHash(null);
-        user.setResetOtpExpiry(now.plusMinutes(10));
-
-        userRepository.saveAndFlush(user);
-
-        return "OTP sent successfully to your registered mobile number.";
     }
 
     // ================= VERIFY OTP =================
@@ -307,16 +336,16 @@ public class AuthService {
                     "OTP is invalid or expired. Request a new OTP.");
         }
 
+        if (user.getResetOtpAttempts() >= 5) {
+            throw new IllegalArgumentException(
+                    "Too many OTP attempts. Request a new OTP.");
+        }
+
         if (localOtpMode) {
 
             if (user.getResetOtpHash() == null) {
                 throw new IllegalArgumentException(
                         "OTP is invalid or expired.");
-            }
-
-            if (user.getResetOtpAttempts() >= 5) {
-                throw new IllegalArgumentException(
-                        "Too many OTP attempts. Request a new OTP.");
             }
 
             if (!passwordEncoder.matches(
@@ -341,39 +370,58 @@ public class AuthService {
                         "OTP request not found. Please request a new OTP.");
             }
 
-            Map response = restClient.post()
-                    .uri("https://api.msg91.com/api/v5/widget/verifyOtp")
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .header("authkey", msg91AuthKey)
-                    .body(Map.of(
-                            "widgetId", msg91WidgetId,
-                            "reqId", user.getMsg91ReqId(),
-                            "otp", request.otp().trim()
-                    ))
-                    .retrieve()
-                    .body(Map.class);
+            try {
 
-            if (response == null
-                    || !"success".equalsIgnoreCase(
-                    String.valueOf(response.get("type")))) {
+                Map response = restClient.post()
+                        .uri("https://api.msg91.com/api/v5/widget/verifyOtp")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .header("authkey", msg91AuthKey)
+                        .body(Map.of(
+                                "widgetId", msg91WidgetId,
+                                "reqId", user.getMsg91ReqId(),
+                                "otp", request.otp().trim()
+                        ))
+                        .retrieve()
+                        .body(Map.class);
+
+                if (response == null
+                        || !"success".equalsIgnoreCase(
+                        String.valueOf(response.get("type")))) {
+
+                    user.setResetOtpAttempts(
+                            user.getResetOtpAttempts() + 1);
+
+                    userRepository.saveAndFlush(user);
+
+                    throw new IllegalArgumentException(
+                            "Invalid OTP. Please try again.");
+                }
+
+                String accessToken = String.valueOf(
+                        response.get("message"));
+
+                String verifiedMobile =
+                        verifyMsg91AccessToken(accessToken);
+
+                String expectedMobile = "91" + phone;
+
+                String actualMobile = verifiedMobile
+                        .replaceAll("[^0-9]", "");
+
+                if (!actualMobile.equals(expectedMobile)
+                        && !actualMobile.equals(phone)) {
+
+                    throw new IllegalArgumentException(
+                            "Verified mobile number does not match.");
+                }
+
+            } catch (RestClientResponseException ex) {
+
+                System.err.println(
+                        "MSG91 Verify HTTP Status: " + ex.getStatusCode());
+
                 throw new IllegalArgumentException(
-                        "Invalid OTP. Please try again.");
-            }
-
-            String accessToken = String.valueOf(
-                    response.get("message"));
-
-            String verifiedMobile =
-                    verifyMsg91AccessToken(accessToken);
-
-            String expectedMobile = "91" + phone;
-            String actualMobile = verifiedMobile
-                    .replaceAll("[^0-9]", "");
-
-            if (!actualMobile.equals(expectedMobile)
-                    && !actualMobile.equals(phone)) {
-                throw new IllegalArgumentException(
-                        "Verified mobile number does not match.");
+                        "OTP verification failed. Please try again.");
             }
         }
 
@@ -404,22 +452,34 @@ public class AuthService {
 
         checkMsg91Configuration();
 
-        Map response = restClient.post()
-                .uri("https://api.msg91.com/api/v5/widget/verifyAccessToken")
-                .contentType(MediaType.APPLICATION_JSON)
-                .header("authkey", msg91AuthKey)
-                .body(Map.of("access-token", accessToken))
-                .retrieve()
-                .body(Map.class);
+        try {
 
-        if (response == null
-                || !"success".equalsIgnoreCase(
-                String.valueOf(response.get("type")))) {
+            Map response = restClient.post()
+                    .uri("https://api.msg91.com/api/v5/widget/verifyAccessToken")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .header("authkey", msg91AuthKey)
+                    .body(Map.of("access-token", accessToken))
+                    .retrieve()
+                    .body(Map.class);
+
+            if (response == null
+                    || !"success".equalsIgnoreCase(
+                    String.valueOf(response.get("type")))) {
+
+                throw new IllegalArgumentException(
+                        "MSG91 access token verification failed.");
+            }
+
+            return String.valueOf(response.get("message"));
+
+        } catch (RestClientResponseException ex) {
+
+            System.err.println(
+                    "MSG91 Token HTTP Status: " + ex.getStatusCode());
+
             throw new IllegalArgumentException(
                     "MSG91 access token verification failed.");
         }
-
-        return String.valueOf(response.get("message"));
     }
 
     // ================= MSG91 CONFIGURATION =================
